@@ -59,7 +59,7 @@ async def start_command(client: Client, message: Message):
                 return
             await temp_msg.delete()
 
-            neon_msgs = []
+            sent_msgs = []
 
             for msg in messages:
                 if bool(CUSTOM_CAPTION) & bool(msg.document):
@@ -74,15 +74,15 @@ async def start_command(client: Client, message: Message):
                     reply_markup = None
 
                 try:
-                    neon_msg = await msg.copy(chat_id=message.from_user.id, caption=caption, parse_mode=ParseMode.HTML,
+                    sent_msg = await msg.copy(chat_id=message.from_user.id, caption=caption, parse_mode=ParseMode.HTML,
                                                  reply_markup=reply_markup, protect_content=True)
-                    neon_msgs.append(neon_msg)
+                    sent_msgs.append(sent_msg)
                 except FloodWait as e:
                     await asyncio.sleep(e.value)
-                    neon_msg = await msg.copy(chat_id=message.from_user.id, caption=caption,
+                    sent_msg = await msg.copy(chat_id=message.from_user.id, caption=caption,
                                                  parse_mode=ParseMode.HTML, reply_markup=reply_markup,
                                                  protect_content=True)
-                    neon_msgs.append(neon_msg)
+                    sent_msgs.append(sent_msg)
                 except:
                     pass
 
@@ -97,7 +97,7 @@ async def start_command(client: Client, message: Message):
                                                f"<b>Sᴀᴠᴇ</b> ɪᴛ ᴛᴏ ʏᴏᴜʀ <b>Sᴀᴠᴇᴅ Mᴇssᴀɢᴇs</b> ᴏʀ <b>Dᴏᴡɴʟᴏᴀᴅ</b> "
                                                f"Qᴜɪᴄᴋʟʏ ʙᴇғᴏʀᴇ ɪᴛ Dɪsᴀᴘᴘᴇᴀʀs! 💨</i>")
 
-            asyncio.create_task(delete_files(neon_msgs, client, k))
+            asyncio.create_task(delete_files(sent_msgs, client, k))
             return
 
         elif len(argument) == 3:
@@ -129,7 +129,7 @@ async def start_command(client: Client, message: Message):
             return
         await temp_msg.delete()
 
-        neon_msgs = []
+        sent_msgs = []
 
         for msg in messages:
             if bool(CUSTOM_CAPTION) & bool(msg.document):
@@ -144,15 +144,15 @@ async def start_command(client: Client, message: Message):
                 reply_markup = None
 
             try:
-                neon_msg = await msg.copy(chat_id=message.from_user.id, caption=caption, parse_mode=ParseMode.HTML,
+                sent_msg = await msg.copy(chat_id=message.from_user.id, caption=caption, parse_mode=ParseMode.HTML,
                                              reply_markup=reply_markup, protect_content=PROTECT_CONTENT)
-                neon_msgs.append(neon_msg)
+                sent_msgs.append(sent_msg)
             except FloodWait as e:
                 await asyncio.sleep(e.value)
-                neon_msg = await msg.copy(chat_id=message.from_user.id, caption=caption,
+                sent_msg = await msg.copy(chat_id=message.from_user.id, caption=caption,
                                              parse_mode=ParseMode.HTML, reply_markup=reply_markup,
                                              protect_content=PROTECT_CONTENT)
-                neon_msgs.append(neon_msg)
+                sent_msgs.append(sent_msg)
             except:
                 pass
 
@@ -166,7 +166,7 @@ async def start_command(client: Client, message: Message):
                                       text=f"<i><b>Nᴏᴛᴇ:</b> Tʜɪs <b>Fɪʟᴇ</b> Exᴘɪʀᴇs ɪɴ <b>{file_auto_delete}</b> ⏰\n"
                                            f"<b>Sᴀᴠᴇ</b> ɪᴛ ᴛᴏ ʏᴏᴜʀ <b>Sᴀᴠᴇᴅ Mᴇssᴀɢᴇs</b> ᴏʀ <b>Dᴏᴡɴʟᴏᴀᴅ</b> "
                                            f"Qᴜɪᴄᴋʟʏ ʙᴇғᴏʀᴇ ɪᴛ Dɪsᴀᴘᴘᴇᴀʀs! 💨</i>")
-        asyncio.create_task(delete_files(neon_msgs, client, k))
+        asyncio.create_task(delete_files(sent_msgs, client, k))
         return
     else:
         reply_markup = InlineKeyboardMarkup(
@@ -187,7 +187,7 @@ async def start_command(client: Client, message: Message):
                 id=message.from_user.id
             ),
             reply_markup=reply_markup,
-            quote=True
+            quote=False
         )
         return
 
@@ -219,14 +219,14 @@ async def not_joined(client: Client, message: Message):
             id=message.from_user.id
         ),
         reply_markup=InlineKeyboardMarkup(buttons),
-        quote=True,
+        quote=False,
         disable_web_page_preview=True
     )
 
 @Bot.on_message(filters.command("users") & filters.private)
 async def get_users(client: Bot, message: Message):
     msg = await message.reply_text(
-        "⏳ <b><i>Preparing User Data...</i></b>", quote=True)
+        "⏳ <b><i>Preparing User Data...</i></b>", quote=False)
 
     users = await full_userbase()
     total = len(users)
@@ -252,7 +252,7 @@ async def send_text(client: Bot, message: Message):
         deleted = 0
         unsuccessful = 0
 
-        pls_wait = await message.reply("<i><b>⏰ Bʀᴏᴀᴅᴄᴀsᴛɪɴɢ Yᴏᴜʀ Mᴇssᴀɢᴇs</b></i>",quote=True)
+        pls_wait = await message.reply("<i><b>⏰ Bʀᴏᴀᴅᴄᴀsᴛɪɴɢ Yᴏᴜʀ Mᴇssᴀɢᴇs</b></i>",quote=False)
         for chat_id in query:
             try:
                 await broadcast_msg.copy(chat_id)
@@ -284,7 +284,7 @@ async def send_text(client: Bot, message: Message):
 
     else:
         msg = await message.reply(
-            f"<b><i>Rᴇᴘʟʏ Tᴏ Aɴʏ Mᴇssᴀɢᴇ Aɴᴅ Usᴇ Tʜɪs Cᴏᴍᴍᴀɴᴅ Tᴏ Bʀᴏᴀᴅᴄᴀsᴛ 🔊.</i></b>",quote=True)
+            f"<b><i>Rᴇᴘʟʏ Tᴏ Aɴʏ Mᴇssᴀɢᴇ Aɴᴅ Usᴇ Tʜɪs Cᴏᴍᴍᴀɴᴅ Tᴏ Bʀᴏᴀᴅᴄᴀsᴛ 🔊.</i></b>",quote=False)
         await asyncio.sleep(8)
         await msg.delete()
 
