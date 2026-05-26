@@ -6,23 +6,22 @@ import aiohttp
 from aiohttp import web
 from plugins import web_server
 import pyromod.listen
-from pyrogram import Client, filters
+from pyrogram import Client
 from pyrogram.enums import ParseMode
-from pyrogram.types import Message, BotCommand
+from pyrogram.types import Message
 from datetime import datetime, timedelta, timezone
 from config import (
     API_HASH, API_ID, BOT_TOKEN, TG_BOT_WORKERS,
     FORCE_SUB_CHANNEL, CHANNEL_ID, PORT, LOG_CHANNEL, KEEP_ALIVE_URL
 )
 import pyrogram.utils
-import pyrogram  # ✅ For version info
+import pyrogram
 
 pyrogram.utils.MIN_CHANNEL_ID = -1009999999999
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
 async def keep_alive():
-    """Send a request every 300 seconds to keep the bot alive (if required)."""
     async with aiohttp.ClientSession() as session:
         while True:
             try:
@@ -40,15 +39,16 @@ class Bot(Client):
             api_id=API_ID,
             plugins={"root": "plugins"},
             workers=TG_BOT_WORKERS,
-            bot_token=BOT_TOKEN
+            bot_token=BOT_TOKEN,
+            in_memory=True  # ✅ FIX: session file disk এ save হবে না, restart এ নতুন login হবে না
         )
 
     async def start(self):
         await super().start()
         usr_bot_me = await self.get_me()
         self.uptime = datetime.now()
-        self.username = usr_bot_me.username  # store username
-        bot_mention = f"@{usr_bot_me.username}"  # ✅ Use username mention for logs
+        self.username = usr_bot_me.username
+        bot_mention = f"@{usr_bot_me.username}"
 
         # Force Sub Check
         if FORCE_SUB_CHANNEL:
@@ -76,32 +76,35 @@ class Bot(Client):
             )
             sys.exit()
 
-        # Bot Restart Log
+        # Bot Start Log
         now = datetime.now(IST)
         restart_text = (
             f"<b>🤖 <i>Bot Deployed / Restarted ♻️</b></i>\n"
-            f"<i><b>- {bot_mention}</i></b> \n\n"
+            f"<i><b>- {bot_mention}</i></b>\n\n"
             f"<b><i>- Date :</b> {now.strftime('%d-%b-%Y')}</i>\n"
             f"<b><i>- Time :</b> {now.strftime('%I:%M %p')}</i>\n"
-            f"**- __@neonfiles__**"
+            f"<b><i>- @neonfiles</i></b>"
         )
         await self.send_message(LOG_CHANNEL, restart_text)
 
         self.set_parse_mode(ParseMode.HTML)
 
-        # Web response
+        # Web server
         app = web.AppRunner(await web_server())
         await app.setup()
-        bind_address = "0.0.0.0"
-        await web.TCPSite(app, bind_address, PORT).start()
+        await web.TCPSite(app, "0.0.0.0", PORT).start()
 
-        # ✅ Start keep-alive loop in background
+        # Keep-alive
         if KEEP_ALIVE_URL:
             asyncio.create_task(keep_alive())
 
     async def stop(self, *args):
-        await super().stop()
-        await self.send_message(LOG_CHANNEL, "❌ Bot Stopped!")
-
-
-    
+        # ✅ FIX: super().stop() আগে call করলে client disconnect হয়,
+        # তারপর send_message করা যায় না — তাই order উল্টো করা হলো
+        try:
+            if self.is_connected:
+                await self.send_message(LOG_CHANNEL, "❌ Bot Stopped!")
+        except Exception as e:
+            logging.error(f"Stop message failed: {e}")
+        finally:
+            await super().stop()
