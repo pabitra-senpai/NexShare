@@ -1,6 +1,6 @@
 from pyrogram import filters, __version__
 from bot import Bot
-from config import OWNER_ID, START_MSG
+from config import OWNER_ID, START_MSG, START_IMAGE
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 
 @Bot.on_callback_query(filters.regex("^(about|back|close)$"))
@@ -11,8 +11,9 @@ async def cb_handler(client: Bot, query: CallbackQuery):
     if data == "about":
         bot_username = client.username or "NeonFilesBot"
 
-        await query.message.edit_text(
-            text=(
+        # ✅ edit_caption — image থাকবে, শুধু caption বদলাবে
+        await query.message.edit_caption(
+            caption=(
                 f"<b>🤖 <i>Mʏ Nᴀᴍᴇ :</i></b> "
                 f"<a href='https://t.me/{bot_username}'><b><i>{bot_username}</i></b></a>\n"
                 f"<b>📝 <i>Lᴀɴɢᴜᴀɢᴇ :</i></b> "
@@ -26,7 +27,6 @@ async def cb_handler(client: Bot, query: CallbackQuery):
                 f"<b>🧑‍💻 <i>Dᴇᴠᴇʟᴏᴘᴇʀ :</i></b> "
                 f"<a href='tg://user?id={OWNER_ID}'><b><i>𝗦𝗮𝗯𝗶𝘁𝗼ᶜʰᵃⁿ</i></b></a>"
             ),
-            disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup(
                 [
                     [
@@ -46,16 +46,16 @@ async def cb_handler(client: Bot, query: CallbackQuery):
                 ]
             ]
         )
-        await query.message.edit_text(
-            text=START_MSG.format(
+        # ✅ edit_caption — image থাকবে, caption বদলাবে
+        await query.message.edit_caption(
+            caption=START_MSG.format(
                 first=user.first_name,
                 last=user.last_name,
                 username=None if not user.username else '@' + user.username,
                 mention=user.mention,
                 id=user.id
             ),
-            reply_markup=reply_markup,
-            disable_web_page_preview=True
+            reply_markup=reply_markup
         )
 
     elif data == "close":
