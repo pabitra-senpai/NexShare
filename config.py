@@ -66,4 +66,4 @@ def LOGGER(name: str) -> logging.Logger:
 
 
 # --- Keep-Alive URL --- #
-KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://fileshare-bot-1.onrender.com")
+KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-kvok.onrender.com")
