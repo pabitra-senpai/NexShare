@@ -9,9 +9,7 @@ from config import ADMINS, FORCE_MSG, START_MSG, START_IMAGE, CUSTOM_CAPTION, DI
 from helper_func import subscribed, encode, decode, get_messages
 from database.database import add_user, del_user, full_userbase, present_user
 
-neonfiles = FILE_AUTO_DELETE
-myselfneon = neonfiles
-file_auto_delete = humanize.naturaldelta(myselfneon)
+file_auto_delete = humanize.naturaldelta(FILE_AUTO_DELETE)
 
 @Bot.on_message(filters.command('start') & filters.private & subscribed)
 async def start_command(client: Client, message: Message):
