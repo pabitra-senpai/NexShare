@@ -1,5 +1,5 @@
 <h2 align="center">
-    <i>FileShare-Bot</i>
+    <i>File-Share-Bot-v1</i>
 </h2>
 
 <img src="https://files.catbox.moe/uji1w4.png" alt="logo" target="/blank">
@@ -27,12 +27,23 @@
 * [`API_ID`] - _**From  <a href='https://my.telegram.org/'>Telegram Auth**_</a>
 * [`API_HASH`] - _**From <a href='https://my.telegram.org/'>Telegram Auth**_</a>
 * [`BOT_TOKEN`] - _**From <a href='https://t.me/botfather'>BotFather**_</a>
-* [`DB_URL`] - _**Your<a href='https://cloud.mongodb.com/'> MongoDB Url**_</a>
-* [`DB_NAME`] - _**Your <a href='https://cloud.mongodb.com/'>MongoDB database Name**_</a>
-* [`OWNER_ID`] _**Your Telegram Id**_
-* [`FILE_AUTO_DELETE`] _**File Auto Delete, value in seconds**_
-* [`CHANNEL_ID`] _**Your DataBase Channel ID**_
-* [`FORCE_SUB_CHANNEL`] _**Your ForseSub Channel ID**_
+* [`DB_URL`] - _**Your <a href='https://cloud.mongodb.com/'> MongoDB Url**_</a>
+* [`DB_NAME`] - _**Your <a href='https://cloud.mongodb.com/'>MongoDB Database Name**_</a>
+* [`OWNER_ID`] - _**Your Telegram ID**_
+* [`ADMINS`] - _**Space separated list of Admin Telegram IDs**_
+* [`LOG_CHANNEL`] - _**Your Log Channel ID (bot must be admin)**_
+* [`CHANNEL_ID`] - _**Your DataBase Channel ID**_
+* [`FORCE_SUB_CHANNEL`] - _**Your ForceSub Channel ID**_
+* [`FILE_AUTO_DELETE`] - _**File Auto Delete time, value in seconds (default: 300)**_
+* [`PORT`] - _**Web server port (default: 8080)**_
+* [`TG_BOT_WORKERS`] - _**Number of bot workers (default: 4)**_
+* [`PROTECT_CONTENT`] - _**True / False — Protect forwarded files (default: False)**_
+* [`DISABLE_CHANNEL_BUTTON`] - _**True / False — Disable share button on DB channel posts (default: True)**_
+* [`KEEP_ALIVE_URL`] - _**Your Render app URL to prevent spin down**_
+* [`START_MESSAGE`] - _**Custom start message (optional)**_
+* [`FORCE_SUB_MESSAGE`] - _**Custom force subscribe message (optional)**_
+* [`CUSTOM_CAPTION`] - _**Custom caption for files (optional)**_
+
 </details>
 
 ### _Fillings_
@@ -69,4 +80,25 @@ users - Get bot statistics
 broadcast - Broadcast messages to users
 clean - Clean/clear all files from database channel
 restart - Restart the bot
+cancel - Cancel any ongoing task
 ```
+
+### _Deploy on Render_
+
+<b><i>
+1. Fork this repository
+2. Go to https://render.com and create a new Web Service
+3. Connect your GitHub repo
+4. Set Environment as Docker
+5. Add all required environment variables from Config Variables section above
+6. Deploy!
+</b></i>
+
+> ⚠️ **Note:** Free instances on Render spin down after inactivity. Set `KEEP_ALIVE_URL` to your app's URL to minimize cold starts.
+
+### _Credits_
+
+<b><i>
+- Developer: <a href="https://t.me/MyselfNeon">@MyselfNeon</a>
+- Channel: <a href="https://t.me/NeonFiles">@NeonFiles</a>
+</b></i>
