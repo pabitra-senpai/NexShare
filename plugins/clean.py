@@ -1,10 +1,11 @@
 import asyncio
 from pyrogram import filters
+from pyrogram.errors import FloodWait
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 from bot import Bot
 from config import ADMINS, OWNER_ID
 
-AUTHORIZED = [OWNER_ID] + ADMINS
+AUTHORIZED = list(set([OWNER_ID] + ADMINS))
 
 @Bot.on_message(filters.command("clean") & filters.private & filters.user(AUTHORIZED))
 async def clean_command(client: Bot, message: Message):
@@ -49,7 +50,9 @@ async def clean_confirm(client: Bot, query: CallbackQuery):
                     message_ids=msg.id
                 )
                 deleted += 1
-                await asyncio.sleep(0.05)  # flood wait protection
+                await asyncio.sleep(0.05)
+            except FloodWait as e:
+                await asyncio.sleep(e.value)
             except Exception:
                 failed += 1
     except Exception as e:
