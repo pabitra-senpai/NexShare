@@ -1,0 +1,7 @@
+pyrogram==2.0.105
+TgCrypto
+pyromod
+pymongo
+dnspython
+aiohttp
+humanize

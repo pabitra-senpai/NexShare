@@ -1,0 +1,80 @@
+import asyncio
+from pyrogram import filters
+from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
+from bot import Bot
+from config import ADMINS, OWNER_ID
+
+AUTHORIZED = [OWNER_ID] + ADMINS
+
+@Bot.on_message(filters.command("clean") & filters.private & filters.user(AUTHORIZED))
+async def clean_command(client: Bot, message: Message):
+    await message.reply_text(
+        text=(
+            "<b><u>⚠️ Database Clean Confirmation</u></b>\n\n"
+            "<i>Are you sure you want to <b>delete ALL files</b> from the Database Channel?\n\n"
+            "🚨 This action <b>cannot be undone!</b>\n"
+            "All stored files and links will be permanently removed.</i>"
+        ),
+        reply_markup=InlineKeyboardMarkup(
+            [
+                [
+                    InlineKeyboardButton("✅ Yes, Clean It", callback_data="clean_confirm"),
+                    InlineKeyboardButton("❌ No, Cancel", callback_data="clean_cancel")
+                ]
+            ]
+        ),
+        quote=True
+    )
+
+
+@Bot.on_callback_query(filters.regex("^clean_confirm$"))
+async def clean_confirm(client: Bot, query: CallbackQuery):
+    user = query.from_user
+    if user.id not in AUTHORIZED:
+        await query.answer("⛔ You are not authorized!", show_alert=True)
+        return
+
+    await query.message.edit_text(
+        "<b><i>🗑 Cleaning Database... Please wait...</i></b>"
+    )
+
+    deleted = 0
+    failed = 0
+
+    try:
+        async for msg in client.get_chat_history(client.db_channel.id):
+            try:
+                await client.delete_messages(
+                    chat_id=client.db_channel.id,
+                    message_ids=msg.id
+                )
+                deleted += 1
+                await asyncio.sleep(0.05)  # flood wait protection
+            except Exception:
+                failed += 1
+    except Exception as e:
+        await query.message.edit_text(
+            f"<b><i>❌ Error while cleaning database:\n<code>{e}</code></i></b>"
+        )
+        return
+
+    await query.message.edit_text(
+        text=(
+            f"<b><u>✅ Database Cleaned Successfully!</u></b>\n\n"
+            f"<b><i>🗑 Deleted Messages :</i></b> <code>{deleted}</code>\n"
+            f"<b><i>⚠️ Failed :</i></b> <code>{failed}</code>\n\n"
+            f"<i>Database channel is now empty.</i>"
+        )
+    )
+
+
+@Bot.on_callback_query(filters.regex("^clean_cancel$"))
+async def clean_cancel(client: Bot, query: CallbackQuery):
+    user = query.from_user
+    if user.id not in AUTHORIZED:
+        await query.answer("⛔ You are not authorized!", show_alert=True)
+        return
+
+    await query.message.edit_text(
+        "<b><i>✅ Clean Cancelled. Database is safe! 🔒</i></b>"
+    )
