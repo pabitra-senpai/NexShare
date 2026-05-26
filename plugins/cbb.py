@@ -3,7 +3,7 @@ from bot import Bot
 from config import OWNER_ID, START_MSG
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 
-@Bot.on_callback_query()
+@Bot.on_callback_query(filters.regex("^(about|back|close)$"))
 async def cb_handler(client: Bot, query: CallbackQuery):
     data = query.data
     user = query.from_user or query.message.from_user
