@@ -15,7 +15,7 @@ CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "-1003649480993"))
 FORCE_SUB_CHANNEL = int(os.environ.get("FORCE_SUB_CHANNEL", "-1002774729143"))
 
 FILE_AUTO_DELETE = int(os.environ.get("FILE_AUTO_DELETE", "300"))  # auto delete in seconds
-PORT = os.environ.get("PORT", "8080")
+PORT = int(os.environ.get("PORT", "8080"))
 TG_BOT_WORKERS = int(os.environ.get("TG_BOT_WORKERS", "4"))
 
 # --- Admins --- #
@@ -66,4 +66,4 @@ def LOGGER(name: str) -> logging.Logger:
 
 
 # --- Keep-Alive URL --- #
-KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-js2n.onrender.com")
+KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-3jed.onrender.com")
