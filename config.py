@@ -39,6 +39,8 @@ DISABLE_CHANNEL_BUTTON = os.environ.get("DISABLE_CHANNEL_BUTTON", "True") == "Tr
 BOT_UPTIME_TEXT = "<b><i>Bᴏᴛ Uᴘᴛɪᴍᴇ</i> :</b>\n{uptime}"
 USER_REPLY_TEXT = "<b><i>Yᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴀᴜᴛʜᴏʀɪᴢᴇᴅ ᴛᴏ ᴜsᴇ ᴛʜɪs ʙᴏᴛ.</i></b>"
 
+START_IMAGE = os.environ.get("START_IMAGE", "https://files.catbox.moe/uji1w4.png")
+
 START_MSG = os.environ.get(
     "START_MESSAGE",
     "<b><i>👋 Hᴇʟʟᴏ !! {mention}\n\nI ᴀᴍ Tᴏʙɪʀᴀᴍᴀ, ᴀ ʙᴏᴛ ᴛʜᴀᴛ ʜᴇʟᴘs ʏᴏᴜ Sᴀᴠᴇ Pʀɪᴠᴀᴛᴇ Fɪʟᴇs ɪɴ ᴀ Sᴘᴇᴄɪғɪᴇᴅ Cʜᴀɴɴᴇʟ.\nUꜱᴇʀꜱ Cᴀɴ Aᴄᴄᴇꜱꜱ ᴛʜᴇᴍ ᴠɪᴀ Sᴘᴇᴄɪᴀʟ Lɪɴᴋꜱ 🔐\n\n➥ Sᴇɴᴅ ᴀɴʏ Fɪʟᴇ ᴛᴏ ɢᴇᴛ ʏᴏᴜʀ Sᴘᴇᴄɪᴀʟ Lɪɴᴋ 🖇️</i></b>"
@@ -66,4 +68,4 @@ def LOGGER(name: str) -> logging.Logger:
 
 
 # --- Keep-Alive URL --- #
-KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-5rb6.onrender.com")
+KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-3jed.onrender.com")
