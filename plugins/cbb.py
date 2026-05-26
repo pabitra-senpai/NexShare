@@ -1,4 +1,4 @@
-from pyrogram import __version__
+from pyrogram import filters, __version__
 from bot import Bot
 from config import OWNER_ID, START_MSG
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
@@ -38,7 +38,6 @@ async def cb_handler(client: Bot, query: CallbackQuery):
         )
 
     elif data == "back":
-        # Restore the same /start welcome screen on the same message
         reply_markup = InlineKeyboardMarkup(
             [
                 [
@@ -65,4 +64,3 @@ async def cb_handler(client: Bot, query: CallbackQuery):
             await query.message.reply_to_message.delete()
         except:
             pass
-            
