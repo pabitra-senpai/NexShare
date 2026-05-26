@@ -43,32 +43,23 @@ async def clean_confirm(client: Bot, query: CallbackQuery):
     failed = 0
 
     try:
-        # Bot দিয়ে সর্বশেষ message পাওয়ার জন্য একটি dummy message পাঠাও
-        # তারপর সেই ID পর্যন্ত loop করে সব delete করো
         db_channel_id = client.db_channel.id
 
-        # Channel এর latest message ID বের করতে একটা temp message পাঠাই
         temp = await client.send_message(db_channel_id, "🗑 Cleaning...")
         latest_id = temp.id
         await client.delete_messages(db_channel_id, temp.id)
 
-        # Batch করে delete করো (100 করে)
         batch_size = 100
         for start in range(1, latest_id + 1, batch_size):
             ids = list(range(start, min(start + batch_size, latest_id + 1)))
             try:
-                await client.delete_messages(
-                    chat_id=db_channel_id,
-                    message_ids=ids
-                )
+                await client.delete_messages(chat_id=db_channel_id, message_ids=ids)
                 deleted += len(ids)
             except FloodWait as e:
-                await asyncio.sleep(e.value)
+                # ✅ FIX: পুরো wait time + 5s buffer দাও
+                await asyncio.sleep(e.value + 5)
                 try:
-                    await client.delete_messages(
-                        chat_id=db_channel_id,
-                        message_ids=ids
-                    )
+                    await client.delete_messages(chat_id=db_channel_id, message_ids=ids)
                     deleted += len(ids)
                 except Exception:
                     failed += len(ids)
@@ -77,7 +68,8 @@ async def clean_confirm(client: Bot, query: CallbackQuery):
             except Exception:
                 failed += len(ids)
 
-            await asyncio.sleep(0.3)  # Rate limit এড়াতে
+            # ✅ FIX: 0.3s → 1s, rate limit এড়াতে
+            await asyncio.sleep(1)
 
     except Exception as e:
         await query.message.edit_text(
