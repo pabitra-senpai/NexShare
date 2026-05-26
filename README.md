@@ -78,7 +78,6 @@ rbatch - Create link with restrictions
 uptime - Check bot uptime
 users - Get bot statistics
 broadcast - Broadcast messages to users
-clean - Clean/clear all files from database channel
 restart - Restart the bot
 cancel - Cancel any ongoing task
 ```
