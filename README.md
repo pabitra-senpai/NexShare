@@ -40,6 +40,7 @@
 * [`PROTECT_CONTENT`] - _**True / False — Protect forwarded files (default: False)**_
 * [`DISABLE_CHANNEL_BUTTON`] - _**True / False — Disable share button on DB channel posts (default: True)**_
 * [`KEEP_ALIVE_URL`] - _**Your Render app URL to prevent spin down**_
+* [`START_IMAGE`] - _**Direct image URL shown on start message (optional, has default)**_
 * [`START_MESSAGE`] - _**Custom start message (optional)**_
 * [`FORCE_SUB_MESSAGE`] - _**Custom force subscribe message (optional)**_
 * [`CUSTOM_CAPTION`] - _**Custom caption for files (optional)**_
