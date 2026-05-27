@@ -158,7 +158,7 @@ async def start_command(client: Client, message: Message):
 
         try:
             await client.send_sticker(chat_id=message.from_user.id,
-                                      sticker="CAACAgUAAxkBAAI6eWjpNJUmsaD6O-PzuDOtGxZDg95lAAJFHAACwutJV4qF4DMw0uAwHgQ")
+                                      sticker="CAACAgUAAxkBAAEENo9qFzv_rO_ci4MhqJzZeURmBj3dqwACTRgAAugZAVQvdOuH1naTEDsE")
         except:
             pass
 
