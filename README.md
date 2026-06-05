@@ -1,5 +1,5 @@
 <h2 align="center">
-    <i>File-Share-Bot-v1</i>
+    <i>Nex-Share-Bot </i>
 </h2>
 
 <img src="https://files.catbox.moe/uji1w4.png" alt="logo" target="/blank">
