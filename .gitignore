@@ -1,0 +1,25 @@
+# Environment Variables (Crucial to ignore)
+.env
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Pyrogram session files
+*.session
+*.session-journal
+
+# Temporary download or media folders
+downloads/
+temp/
+
+# OS generated files
+.DS_Store
+Thumbs.db
