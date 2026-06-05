@@ -16,14 +16,16 @@ def track_task(task: asyncio.Task):
 
 @Bot.on_message(filters.command("restart") & filters.user(MYSELFNEON))
 async def restart_bot(client, message):
+    # Send initial restart message
     msg = await message.reply_text("♻️ Restart initiated...\n\nStarting process:", quote=True)
 
     steps = [
         "⏳ Cancelling all ongoing tasks...",
         "🗑 Clearing temporary folders...",
-        "🔄 Restarting bot..."
+        "🔄 Stopping bot and triggering server restart..."
     ]
 
+    # Step 1: Cancel all ongoing tasks
     await asyncio.sleep(0.5)
     await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[0]}")
     for task in ongoing_tasks[:]:
@@ -31,6 +33,7 @@ async def restart_bot(client, message):
     ongoing_tasks.clear()
     await asyncio.sleep(1)
 
+    # Step 2: Clear temporary folders
     await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[1]}")
     for folder in TEMP_FOLDERS:
         if os.path.exists(folder):
@@ -41,6 +44,7 @@ async def restart_bot(client, message):
                     pass
     await asyncio.sleep(1)
 
+    # Step 3: Trigger container restart on Render
     await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[2]}")
     await asyncio.sleep(1)
 
@@ -49,4 +53,7 @@ async def restart_bot(client, message):
     except:
         pass
 
-    os.execv(sys.executable, [sys.executable] + sys.argv)
+    # Stop client and exit the process.
+    # Render will automatically restart a fresh container within 2 minutes.
+    await client.stop()
+    os._exit(1)
