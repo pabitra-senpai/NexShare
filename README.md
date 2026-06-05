@@ -99,6 +99,4 @@ cancel - Cancel any ongoing task
 ### _Credits_
 
 <b><i>
-- Developer: <a href="https://t.me/MyselfNeon">@MyselfNeon</a>
-- Channel: <a href="https://t.me/NeonFiles">@NeonFiles</a>
-</b></i>
+- Developer: <a href="t.me/pabitra_senpai">@pabitra_senpai</a>
