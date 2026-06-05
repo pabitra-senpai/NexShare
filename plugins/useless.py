@@ -11,11 +11,9 @@ from helper_func import get_readable_time
 # ===========================
 @Bot.on_message(filters.command("uptime"))
 async def show_uptime(bot: Bot, message: Message):
-    """Show bot's ping and uptime in a simple, realistic format"""
     start_time = time.time()
-    temp_msg = await message.reply_text("<b><i>⏱️ Checking System...</i></b>",quote=True)
+    temp_msg = await message.reply_text("<b><i>⏱️ Checking System...</i></b>", quote=True)
 
-    # Wait for 1 second before editing the message
     await asyncio.sleep(1)
 
     end_time = time.time()
@@ -40,7 +38,6 @@ async def show_uptime(bot: Bot, message: Message):
 # ===========================
 @Bot.on_message(filters.private & filters.incoming & ~filters.user(ADMINS) & ~filters.command(["uptime", "start", "id"]))
 async def auto_reply(_, message: Message):
-    """Send friendly auto reply to private users"""
     if USER_REPLY_TEXT:
         reply_text = f"""
 👤 <b><i>Yo, {message.from_user.first_name} there !</i></b>
