@@ -2,55 +2,54 @@ import os
 import logging
 
 # --- Bot Credentials --- #
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "[REDACTED]")
-API_ID = int(os.environ.get("API_ID", "29500970"))
-API_HASH = os.environ.get("API_HASH", "577fc6b83aa8f8b7aa8f2bda70ae368e")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
+API_ID = int(os.environ.get("API_ID", "YOUR_API_ID"))
+API_HASH = os.environ.get("API_HASH", "YOUR_API_HASH")
 
-OWNER_ID = int(os.environ.get("OWNER_ID", "8138022365"))
-DB_URL = os.environ.get("DB_URL", "mongodb+srv://pabitrasenpai_db_user:jRMrsb8LIgMFuNqP@cluster0.lzwcm1o.mongodb.net/?appName=Cluster0")
+OWNER_ID = int(os.environ.get("OWNER_ID", "YOUR_TELEGRAM_ID"))
+DB_URL = os.environ.get("DB_URL", "YOUR_MONGODB_URL")
 DB_NAME = os.environ.get("DB_NAME", "file_sharebot")
 
-LOG_CHANNEL = int(os.environ.get("LOG_CHANNEL", "-1003941654229"))
-CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "-1003649480993"))
-FORCE_SUB_CHANNEL = int(os.environ.get("FORCE_SUB_CHANNEL", "-1002774729143"))
+LOG_CHANNEL = int(os.environ.get("LOG_CHANNEL", "-100xxxxxxxxxx"))
+CHANNEL_ID = int(os.environ.get("CHANNEL_ID", "-100xxxxxxxxxx"))
+FORCE_SUB_CHANNEL = int(os.environ.get("FORCE_SUB_CHANNEL", "-100xxxxxxxxxx"))
 
 FILE_AUTO_DELETE = int(os.environ.get("FILE_AUTO_DELETE", "300"))  # auto delete in seconds
 PORT = int(os.environ.get("PORT", "8080"))
 TG_BOT_WORKERS = int(os.environ.get("TG_BOT_WORKERS", "4"))
 
 # --- Admins --- #
-ADMINS = [8138022365]
+ADMINS = [OWNER_ID]
 try:
-    for x in os.environ.get("ADMINS", "5567850476").split():
+    for x in os.environ.get("ADMINS", "").split():
         ADMINS.append(int(x))
 except ValueError:
     raise Exception("Your Admins list does not contain valid integers.")
-ADMINS.append(OWNER_ID)
 
 # --- Bot Messages --- #
 CUSTOM_CAPTION = os.environ.get(
     "CUSTOM_CAPTION",
-    "<b><i>Pᴏᴡᴇʀᴅ ʙʏ:@AnidubflixHouse</i></b>"
+    "<b><i>Powered by: @AnidubflixHouse</i></b>"
 )
 
 PROTECT_CONTENT = os.environ.get("PROTECT_CONTENT", "False") == "True"
 DISABLE_CHANNEL_BUTTON = os.environ.get("DISABLE_CHANNEL_BUTTON", "True") == "True"
 
-BOT_UPTIME_TEXT = "<b><i>Bᴏᴛ Uᴘᴛɪᴍᴇ</i> :</b>\n{uptime}"
-USER_REPLY_TEXT = "<b><i>Yᴏᴜ ᴀʀᴇ ɴᴏᴛ ᴀᴜᴛʜᴏʀɪᴢᴇᴅ ᴛᴏ ᴜsᴇ ᴛʜɪs ʙᴏᴛ.</i></b>"
+BOT_UPTIME_TEXT = "<b><i>Bot Uptime</i> :</b>\n{uptime}"
+USER_REPLY_TEXT = "<b><i>You are not authorized to use this bot.</i></b>"
 
 START_IMAGE = os.environ.get("START_IMAGE", "https://files.catbox.moe/uji1w4.png")
 
 START_MSG = os.environ.get(
     "START_MESSAGE",
-    "<b><i>👋 Hᴇʟʟᴏ !! {mention}\n\nI ᴀᴍ Tᴏʙɪʀᴀᴍᴀ, ᴀ ʙᴏᴛ ᴛʜᴀᴛ ʜᴇʟᴘs ʏᴏᴜ Sᴀᴠᴇ Pʀɪᴠᴀᴛᴇ Fɪʟᴇs ɪɴ ᴀ Sᴘᴇᴄɪғɪᴇᴅ Cʜᴀɴɴᴇʟ.\nUꜱᴇʀꜱ Cᴀɴ Aᴄᴄᴇꜱꜱ ᴛʜᴇᴍ ᴠɪᴀ Sᴘᴇᴄɪᴀʟ Lɪɴᴋꜱ 🔐\n\n➥ Sᴇɴᴅ ᴀɴʏ Fɪʟᴇ ᴛᴏ ɢᴇᴛ ʏᴏᴜʀ Sᴘᴇᴄɪᴀʟ Lɪɴᴋ 🖇️</i></b>"
+    "<b><i>👋 Hello !! {mention}\n\nI am Tobirama, a bot that helps you Save Private Files in a Specified Channel.\nUsers Can Access them via Special Links 🔐\n\n➥ Send any File to get your Special Link 🖇️</i></b>"
 )
 
 FORCE_MSG = os.environ.get(
     "FORCE_SUB_MESSAGE",
-    "<b><u>⛓ Aᴄᴄᴇss Lɪᴍɪᴛᴇᴅ</u></b>\n\n"
-    "<i>Tᴏʙɪʀᴀᴍᴀ ʜᴇʀᴇ! Yᴏᴜ ɴᴇᴇᴅ ᴛᴏ ᴊᴏɪɴ ᴏᴜʀ Mᴀɪɴ Cʜᴀɴɴᴇʟ ᴛᴏ Aᴄᴄᴇss Fɪʟᴇs ᴀɴᴅ Fᴇᴀᴛᴜʀᴇs 🔐\n\n"
-    "🌿 Jᴏɪɴ ɴᴏᴡ ᴀɴᴅ ᴛʀʏ ᴀɢᴀɪɴ!</i>"
+    "<b><u>⛓ Access Limited</u></b>\n\n"
+    "<i>Tobirama here! You need to join our Main Channel to Access Files and Features 🔐\n\n"
+    "🌿 Join now and try again!</i>"
 )
 
 # --- Logging (Console only) --- #
@@ -68,4 +67,4 @@ def LOGGER(name: str) -> logging.Logger:
 
 
 # --- Keep-Alive URL --- #
-KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "https://file-share-bot-v1-rym1.onrender.com")
+KEEP_ALIVE_URL = os.environ.get("KEEP_ALIVE_URL", "")
