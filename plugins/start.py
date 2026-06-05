@@ -51,11 +51,11 @@ async def start_command(client: Client, message: Message):
                 except:
                     return
 
-            temp_msg = await message.reply("<b><i>Pʟᴇᴀsᴇ Wᴀɪᴛ...⚡</i></b>")
+            temp_msg = await message.reply("<b><i>Please Wait...⚡</i></b>")
             try:
                 messages = await get_messages(client, ids)
             except:
-                await message.reply_text("<b><i>Sᴏᴍᴇᴛʜɪɴɢ Wᴇɴᴛ Wʀᴏɴɢ...❌</i></b>")
+                await message.reply_text("<b><i>Something Went Wrong...❌</i></b>")
                 return
             await temp_msg.delete()
 
@@ -93,9 +93,9 @@ async def start_command(client: Client, message: Message):
                 pass
 
             k = await client.send_message(chat_id=message.from_user.id,
-                                          text=f"<i><b>Nᴏᴛᴇ:</b> Tʜɪs <b>Fɪʟᴇ</b> Exᴘɪʀᴇs ɪɴ <b>{file_auto_delete}</b> ⏰\n"
-                                               f"<b>Sᴀᴠᴇ</b> ɪᴛ ᴛᴏ ʏᴏᴜʀ <b>Sᴀᴠᴇᴅ Mᴇssᴀɢᴇs</b> ᴏʀ <b>Dᴏᴡɴʟᴏᴀᴅ</b> "
-                                               f"Qᴜɪᴄᴋʟʏ ʙᴇғᴏʀᴇ ɪᴛ Dɪsᴀᴘᴘᴇᴀʀs! 💨</i>")
+                                          text=f"<i><b>Note:</b> This <b>File</b> Expires in <b>{file_auto_delete}</b> ⏰\n"
+                                               f"<b>Save</b> it to your <b>Saved Messages</b> or <b>Download</b> "
+                                               f"Quickly before it Disappears! 💨</i>")
 
             asyncio.create_task(delete_files(sent_msgs, client, k))
             return
@@ -121,11 +121,11 @@ async def start_command(client: Client, message: Message):
                 ids = [int(int(argument[1]) / abs(client.db_channel.id))]
             except:
                 return
-        temp_msg = await message.reply("<b><i>Pʟᴇᴀsᴇ Wᴀɪᴛ...⚡</i></b>")
+        temp_msg = await message.reply("<b><i>Please Wait...⚡</i></b>")
         try:
             messages = await get_messages(client, ids)
         except:
-            await message.reply_text("<b><i>Sᴏᴍᴇᴛʜɪɴɢ Wᴇɴᴛ Wʀᴏɴɢ...❌</i></b>")
+            await message.reply_text("<b><i>Something Went Wrong...❌</i></b>")
             return
         await temp_msg.delete()
 
@@ -163,17 +163,17 @@ async def start_command(client: Client, message: Message):
             pass
 
         k = await client.send_message(chat_id=message.from_user.id,
-                                      text=f"<i><b>Nᴏᴛᴇ:</b> Tʜɪs <b>Fɪʟᴇ</b> Exᴘɪʀᴇs ɪɴ <b>{file_auto_delete}</b> ⏰\n"
-                                           f"<b>Sᴀᴠᴇ</b> ɪᴛ ᴛᴏ ʏᴏᴜʀ <b>Sᴀᴠᴇᴅ Mᴇssᴀɢᴇs</b> ᴏʀ <b>Dᴏᴡɴʟᴏᴀᴅ</b> "
-                                           f"Qᴜɪᴄᴋʟʏ ʙᴇғᴏʀᴇ ɪᴛ Dɪsᴀᴘᴘᴇᴀʀs! 💨</i>")
+                                      text=f"<i><b>Note:</b> This <b>File</b> Expires in <b>{file_auto_delete}</b> ⏰\n"
+                                           f"<b>Save</b> it to your <b>Saved Messages</b> or <b>Download</b> "
+                                           f"Quickly before it Disappears! 💨</i>")
         asyncio.create_task(delete_files(sent_msgs, client, k))
         return
     else:
         reply_markup = InlineKeyboardMarkup(
             [
                 [
-                    InlineKeyboardButton("💖 Uᴘᴅᴀᴛᴇs", url="https://t.me/NeonFiles"),
-                    InlineKeyboardButton("😎 Aʙᴏᴜᴛ", callback_data="about")
+                    InlineKeyboardButton("💖 Updates", url="https://t.me/NeonFiles"),
+                    InlineKeyboardButton("😎 About", callback_data="about")
                 ]
             ]
         )
@@ -195,14 +195,14 @@ async def start_command(client: Client, message: Message):
 async def not_joined(client: Client, message: Message):
     buttons = [
         [
-            InlineKeyboardButton(text="Jᴏɪɴ Cʜᴀɴɴᴇʟ", url=client.invitelink)
+            InlineKeyboardButton(text="Join Channel", url=client.invitelink)
         ]
     ]
     try:
         buttons.append(
             [
                 InlineKeyboardButton(
-                    text='Tʀʏ Aɢᴀɪɴ',
+                    text='Try Again',
                     url=f"https://t.me/{client.username}?start={message.command[1]}"
                 )
             ]
@@ -252,7 +252,7 @@ async def send_text(client: Bot, message: Message):
         deleted = 0
         unsuccessful = 0
 
-        pls_wait = await message.reply("<i><b>⏰ Bʀᴏᴀᴅᴄᴀsᴛɪɴɢ Yᴏᴜʀ Mᴇssᴀɢᴇs</b></i>",quote=False)
+        pls_wait = await message.reply("<i><b>⏰ Broadcasting Your Messages</b></i>", quote=False)
         for chat_id in query:
             try:
                 await broadcast_msg.copy(chat_id)
@@ -272,19 +272,19 @@ async def send_text(client: Bot, message: Message):
                 pass
             total += 1
 
-        status = f"""<b><u><i>🎯 Bʀᴏᴀᴅᴄᴀsᴛ Cᴏᴍᴘʟᴇᴛᴇᴅ Nɪᴄᴇʟʏ</i></u></b>
+        status = f"""<b><u><i>🎯 Broadcast Completed Nicely</i></u></b>
 
-<b><i>👥 Tᴏᴛᴀʟ ᴜsᴇʀs</b> : {total}</i>
-<b><i>✅ Sᴜᴄᴄᴇssғᴜʟ</b> : {successful}</i>
-<b><i>🚫 Bʟᴏᴄᴋᴇᴅ Usᴇʀs</b> : {blocked}</i>
-<b><i>🚮 Dᴇʟᴇᴛᴇᴅ Aᴄᴄᴏᴜɴᴛs</b> : {deleted}</i>
-<b><i>☢️ Uɴsᴜᴄᴄᴇssғᴜʟ</b> : {unsuccessful}</i>"""
+<b><i>👥 Total users</b> : {total}</i>
+<b><i>✅ Successful</b> : {successful}</i>
+<b><i>🚫 Blocked Users</b> : {blocked}</i>
+<b><i>🚮 Deleted Accounts</b> : {deleted}</i>
+<b><i>☢️ Unsuccessful</b> : {unsuccessful}</i>"""
 
         return await pls_wait.edit(status)
 
     else:
         msg = await message.reply(
-            f"<b><i>Rᴇᴘʟʏ Tᴏ Aɴʏ Mᴇssᴀɢᴇ Aɴᴅ Usᴇ Tʜɪs Cᴏᴍᴍᴀɴᴅ Tᴏ Bʀᴏᴀᴅᴄᴀsᴛ 🔊.</i></b>",quote=False)
+            f"<b><i>Reply To Any Message And Use This Command To Broadcast 🔊.</i></b>", quote=False)
         await asyncio.sleep(8)
         await msg.delete()
 
@@ -294,5 +294,5 @@ async def delete_files(messages, client, k):
         try:
             await client.delete_messages(chat_id=msg.chat.id, message_ids=[msg.id])
         except Exception as e:
-            print(f"Tʜᴇ Aᴛᴛᴇᴍᴘᴛ ᴛᴏ Dᴇʟᴇᴛᴇ Tʜᴇ Mᴇᴅɪᴀ {msg.id} Wᴀs Uɴsᴜᴄᴄᴇssғᴜʟ: {e}")
-    await k.edit_text("<b><i>Yᴏᴜʀ Vɪᴅᴇᴏ / Fɪʟᴇ ɪs Sᴜᴄᴄᴇssғᴜʟʟʏ Dᴇʟᴇᴛᴇᴅ ✅</i></b>")
+            print(f"The Attempt to Delete The Media {msg.id} Was Unsuccessful: {e}")
+    await k.edit_text("<b><i>Your Video / File is Successfully Deleted ✅</i></b>")
