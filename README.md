@@ -1,8 +1,8 @@
-<h2 align="center">
-    <i>Nex-Share-Bot </i>
-</h2>
+<p align="center">
+  <img src="logo/Nex-Share-Bot-logo.png" alt="Nex Share Bot Logo" width="180">
+</p>
 
-<img src="https://files.catbox.moe/uji1w4.png" alt="logo" target="/blank">
+<h1 align="center">Nex Share Bot</h1>
 
 ### _Features_
 <b><i>
