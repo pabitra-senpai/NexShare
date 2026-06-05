@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo/Nex-Share-Bot-logo.png" alt="Nex Share Bot Logo" width="180">
+  <img src="logo/Nex-Share-Bot-logo1.png" alt="Nex Share Bot Logo" width="180">
 </p>
 
 <h1 align="center">Nex Share Bot</h1>
