@@ -18,6 +18,8 @@ async def root_route_handler(request):
         padding-top: 20vh; 
         font-size: 4rem;
     "
+>
+    <h1>Bot is Running</h1>
 </body>
         """,
         content_type="text/html"
