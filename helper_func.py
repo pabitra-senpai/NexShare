@@ -1,15 +1,3 @@
-# ---------------------------------------------------
-# File Name: Helper_Function.py
-# Author: NeonAnurag
-# GitHub: https://github.com/MyselfNeon/
-# Telegram: https://t.me/MyelfNeon
-# YouTube: https://youtube.com/@MyselfNeon
-# Created: 2025-10-21
-# Last Modified: 2025-10-22
-# Version: Latest
-# License: MIT License
-# ---------------------------------------------------
-
 import base64
 import re
 import asyncio
@@ -42,7 +30,7 @@ async def encode(string):
     return base64_string
 
 async def decode(base64_string):
-    base64_string = base64_string.strip("=")  # links generated before this commit will be having = sign, hence striping them to handle padding errors.
+    base64_string = base64_string.strip("=")
     base64_bytes = (base64_string + "=" * (-len(base64_string) % 4)).encode("ascii")
     string_bytes = base64.urlsafe_b64decode(base64_bytes)
     string = string_bytes.decode("ascii")
@@ -115,10 +103,4 @@ def get_readable_time(seconds: int) -> str:
     up_time += ":".join(time_list)
     return up_time
 
-
 subscribed = filters.create(is_subscribed)
-
-
-# MyselfNeon
-# Don't Remove Credit 🥺
-# Telegram Channel @NeonFiles
