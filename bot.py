@@ -40,7 +40,7 @@ class Bot(Client):
             plugins={"root": "plugins"},
             workers=TG_BOT_WORKERS,
             bot_token=BOT_TOKEN,
-            in_memory=True  # ✅ FIX: session file disk এ save হবে না, restart এ নতুন login হবে না
+            in_memory=True
         )
 
     async def start(self):
@@ -99,8 +99,6 @@ class Bot(Client):
             asyncio.create_task(keep_alive())
 
     async def stop(self, *args):
-        # ✅ FIX: super().stop() আগে call করলে client disconnect হয়,
-        # তারপর send_message করা যায় না — তাই order উল্টো করা হলো
         try:
             if self.is_connected:
                 await self.send_message(LOG_CHANNEL, "❌ Bot Stopped!")
