@@ -39,8 +39,8 @@ class Bot(Client):
             api_id=API_ID,
             plugins={"root": "plugins"},
             workers=TG_BOT_WORKERS,
-            bot_token=BOT_TOKEN,
-            in_memory=True
+            bot_token=BOT_TOKEN
+            # Removed in_memory=True to prevent Repeated Login FloodWait errors
         )
 
     async def start(self):
