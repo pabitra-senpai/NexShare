@@ -13,11 +13,11 @@ async def cb_handler(client: Bot, query: CallbackQuery):
 
         await query.message.edit_caption(
             caption=(
-                f"🤖 <b>Bot Specification</b>\n"
+                f"🤖 <b>Bot Specifications</b>\n"
                 f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
                 f"🏷 <b>Bot Name:</b>   <a href='https://t.me/{bot_username}'><b>{bot_username}</b></a>\n"
-                f"📝 <b>Language:</b>   <a href='https://python.org'><b>Python 3</b></a>\n"
-                f"📚 <b>Library:</b>    <a href='https://pyrogram.org'><b>Pyrogram {__version__}</b></a>\n"
+                f"📚 <b>Library:</b>    <code>Pyrogram {__version__}</code>\n"
+                f"🐍 <b>Language:</b>   <code>Python 3</code>\n"
                 f"🚀 <b>Server:</b>     <a href='https://render.com'><b>Render</b></a>\n"
                 f"📢 <b>Channel:</b>    <a href='https://t.me/AnidubflixHouse'><b>Anidubflix House</b></a>\n"
                 f"🧑‍💻 <b>Developer:</b>  <a href='tg://user?id={OWNER_ID}'><b>Sabitoᶜʰᵃⁿ</b></a>"
