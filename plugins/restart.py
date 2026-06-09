@@ -53,7 +53,7 @@ async def restart_bot(client, message):
     except:
         pass
 
-    # Stop client and exit the process.
-    # Render will automatically restart a fresh container within 2 minutes.
+    # Stop client and restart the script in-place
+    # os.execl replaces the current process image with a new process image.
     await client.stop()
-    os._exit(1)
+    os.execl(sys.executable, sys.executable, *sys.argv)
