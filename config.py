@@ -38,20 +38,28 @@ PROTECT_CONTENT = os.environ.get("PROTECT_CONTENT", "False") == "True"
 DISABLE_CHANNEL_BUTTON = os.environ.get("DISABLE_CHANNEL_BUTTON", "True") == "True"
 
 BOT_UPTIME_TEXT = "<b><i>Bot Uptime</i> :</b>\n{uptime}"
-USER_REPLY_TEXT = "<b><i>You are not authorized to use this bot.</i></b>"
+USER_REPLY_TEXT = "⛔ <b>Access Denied</b>\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\nYou are not authorized to use this bot."
 
 START_IMAGE = os.environ.get("START_IMAGE", "https://files.catbox.moe/uji1w4.png")
 
 START_MSG = os.environ.get(
     "START_MESSAGE",
-    "<b><i>👋 Hello !! {mention}\n\nI am Tobirama, a bot that helps you Save Private Files in a Specified Channel.\nUsers Can Access them via Special Links 🔐\n\n➥ Send any File to get your Special Link 🖇️</i></b>"
+    "✦ <b>Welcome to Tobirama Bot</b>\n"
+    "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+    "Hello {mention}! I am a secure file-sharing bot designed to save and retrieve files easily.\n\n"
+    "<b>How to use:</b>\n"
+    "📥 Send me any file to generate a unique share link.\n"
+    "🔐 Users can access those files only via your link.\n\n"
+    "<i>Powered by: @AnidubflixHouse</i>"
 )
 
 FORCE_MSG = os.environ.get(
     "FORCE_SUB_MESSAGE",
-    "<b><u>⛓ Access Limited</u></b>\n\n"
-    "<i>Tobirama here! You need to join our Main Channel to Access Files and Features 🔐\n\n"
-    "🌿 Join now and try again!</i>"
+    "⛔ <b>Access Limited</b>\n"
+    "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+    "You must join our official channel to access this file.\n\n"
+    "1. Click the <b>Join Channel</b> button below.\n"
+    "2. After joining, click on <b>Try Again</b>."
 )
 
 # --- Logging (Console only) --- #
