@@ -13,18 +13,14 @@ async def cb_handler(client: Bot, query: CallbackQuery):
 
         await query.message.edit_caption(
             caption=(
-                f"<b>🤖 <i>My Name :</i></b> "
-                f"<a href='https://t.me/{bot_username}'><b><i>{bot_username}</i></b></a>\n"
-                f"<b>📝 <i>Language :</i></b> "
-                f"<a href='https://python.org'><b><i>Python 3</i></b></a>\n"
-                f"<b>📚 <i>Library :</i></b> "
-                f"<a href='https://pyrogram.org'><b><i>Pyrogram {__version__}</i></b></a>\n"
-                f"<b>🚀 <i>Server :</i></b> "
-                f"<a href='https://render.com'><b><i>Render</i></b></a>\n"
-                f"<b>📢 <i>Channel :</i></b> "
-                f"<a href='https://t.me/AnidubflixHouse'><b><i>Anidubflix House</i></b></a>\n"
-                f"<b>🧑‍💻 <i>Developer :</i></b> "
-                f"<a href='tg://user?id={OWNER_ID}'><b><i>Sabitoᶜʰᵃⁿ</i></b></a>"
+                f"🤖 <b>Bot Specification</b>\n"
+                f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                f"🏷 <b>Bot Name:</b>   <a href='https://t.me/{bot_username}'><b>{bot_username}</b></a>\n"
+                f"📝 <b>Language:</b>   <a href='https://python.org'><b>Python 3</b></a>\n"
+                f"📚 <b>Library:</b>    <a href='https://pyrogram.org'><b>Pyrogram {__version__}</b></a>\n"
+                f"🚀 <b>Server:</b>     <a href='https://render.com'><b>Render</b></a>\n"
+                f"📢 <b>Channel:</b>    <a href='https://t.me/AnidubflixHouse'><b>Anidubflix House</b></a>\n"
+                f"🧑‍💻 <b>Developer:</b>  <a href='tg://user?id={OWNER_ID}'><b>Sabitoᶜʰᵃⁿ</b></a>"
             ),
             reply_markup=InlineKeyboardMarkup(
                 [
