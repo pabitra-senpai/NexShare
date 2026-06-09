@@ -22,13 +22,12 @@ async def show_uptime(bot: Bot, message: Message):
     delta = now - bot.uptime
     uptime_str = get_readable_time(delta.seconds)
 
-    text = f"""🏓 <b>System Stats</b>
+    text = f"""📊 <b>System Status</b>
 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
-⏱️ <b>Ping:</b>    <code>{ping_ms:.2f} ms</code>
-⏳ <b>Uptime:</b>  <code>{uptime_str}</code>
+⏱️ <b>Latency:</b>  <code>{ping_ms:.2f} ms</code>
+⏳ <b>Uptime:</b>   <code>{uptime_str}</code>
 
-🍕 <i>Powered By Vibes & Pizza !!</i>
-<i>@MyselfNeon</i>"""
+🍕 <i>Powered by @AnidubflixHouse</i>"""
     await temp_msg.edit(text)
 
 # ===========================
