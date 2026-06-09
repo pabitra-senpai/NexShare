@@ -44,22 +44,22 @@ START_IMAGE = os.environ.get("START_IMAGE", "https://files.catbox.moe/uji1w4.png
 
 START_MSG = os.environ.get(
     "START_MESSAGE",
-    "✦ <b>Welcome to Tobirama Bot</b>\n"
+    "✦ <b>Welcome to Nex Share</b>\n"
     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-    "Hello {mention}! I am a secure file-sharing bot designed to save and retrieve files easily.\n\n"
-    "<b>How to use:</b>\n"
-    "📥 Send me any file to generate a unique share link.\n"
-    "🔐 Users can access those files only via your link.\n\n"
-    "<i>Powered by: @AnidubflixHouse</i>"
+    "Hello {mention}! I am a high-speed file storage and link generator bot.\n\n"
+    "📥 <b>How to Use:</b>\n"
+    "• Send or forward any file to get a secure share link.\n"
+    "• Anyone with that link can retrieve the file safely.\n\n"
+    "<i>⚡ Powered by @AnidubflixHouse</i>"
 )
 
 FORCE_MSG = os.environ.get(
     "FORCE_SUB_MESSAGE",
-    "⛔ <b>Access Limited</b>\n"
+    "⛔ <b>Access Denied</b>\n"
     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-    "You must join our official channel to access this file.\n\n"
-    "1. Click the <b>Join Channel</b> button below.\n"
-    "2. After joining, click on <b>Try Again</b>."
+    "You must join our official channel to download files from this bot.\n\n"
+    "1. Click the <b>📢 Join Channel</b> button below.\n"
+    "2. After joining, click on <b>🔄 Try Again</b>."
 )
 
 # --- Logging (Console only) --- #
