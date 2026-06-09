@@ -14,9 +14,20 @@ def track_task(task: asyncio.Task):
     ongoing_tasks.append(task)
     task.add_done_callback(lambda t: ongoing_tasks.remove(t))
 
+# Function to perform restart in the background (to avoid deadlock)
+async def perform_restart(client):
+    await asyncio.sleep(1.5)  # Give some time for the handler to finish execution
+    try:
+        await client.stop()
+    except Exception as e:
+        print(f"Error stopping client: {e}")
+    
+    # Restart the script
+    os.execl(sys.executable, sys.executable, *sys.argv)
+
 @Bot.on_message(filters.command("restart") & filters.user(MYSELFNEON))
 async def restart_bot(client, message):
-    # Send initial restart message
+    # Send initial start message
     msg = await message.reply_text("♻️ Restart initiated...\n\nStarting process:", quote=True)
 
     steps = [
@@ -29,7 +40,8 @@ async def restart_bot(client, message):
     await asyncio.sleep(0.5)
     await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[0]}")
     for task in ongoing_tasks[:]:
-        task.cancel()
+        if task != asyncio.current_task():  # Do not cancel our own restart task
+            task.cancel()
     ongoing_tasks.clear()
     await asyncio.sleep(1)
 
@@ -44,7 +56,7 @@ async def restart_bot(client, message):
                     pass
     await asyncio.sleep(1)
 
-    # Step 3: Trigger container restart on Render
+    # Step 3: Trigger restart message
     await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[2]}")
     await asyncio.sleep(1)
 
@@ -53,7 +65,5 @@ async def restart_bot(client, message):
     except:
         pass
 
-    # Stop client and restart the script in-place
-    # os.execl replaces the current process image with a new process image.
-    await client.stop()
-    os.execl(sys.executable, sys.executable, *sys.argv)
+    # Run restart as a background task to prevent deadlock
+    asyncio.create_task(perform_restart(client))
