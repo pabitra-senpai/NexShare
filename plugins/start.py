@@ -55,7 +55,7 @@ async def start_command(client: Client, message: Message):
             try:
                 messages = await get_messages(client, ids)
             except:
-                await message.reply_text("❌ <b>Something Went Wrong...</b>")
+                await message.reply_text("❌ <b>Something went wrong while retrieving files!</b>")
                 return
             await temp_msg.delete()
 
@@ -97,7 +97,7 @@ async def start_command(client: Client, message: Message):
                 text=f"⏳ <b>Temporary Delivery</b>\n"
                      f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
                      f"⏰ <b>Expires in:</b> <code>{file_auto_delete}</code>\n\n"
-                     f"<i>Save this file to your <b>Saved Messages</b> or download it quickly before it disappears! 💨</i>"
+                     f"<i>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</i>"
             )
 
             asyncio.create_task(delete_files(sent_msgs, client, k))
@@ -107,6 +107,7 @@ async def start_command(client: Client, message: Message):
             try:
                 start = int(int(argument[1]) / abs(client.db_channel.id))
                 end = int(int(argument[2]) / abs(client.db_channel.id))
+                # Fix: Handle division by zero or channel ID issue gracefully
             except:
                 return
             if start <= end:
@@ -128,7 +129,7 @@ async def start_command(client: Client, message: Message):
         try:
             messages = await get_messages(client, ids)
         except:
-            await message.reply_text("❌ <b>Something Went Wrong...</b>")
+            await message.reply_text("❌ <b>Something went wrong while retrieving files!</b>")
             return
         await temp_msg.delete()
 
@@ -170,7 +171,7 @@ async def start_command(client: Client, message: Message):
             text=f"⏳ <b>Temporary Delivery</b>\n"
                  f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
                  f"⏰ <b>Expires in:</b> <code>{file_auto_delete}</code>\n\n"
-                 f"<i>Save this file to your <b>Saved Messages</b> or download it quickly before it disappears! 💨</i>"
+                 f"<i>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</i>"
         )
         asyncio.create_task(delete_files(sent_msgs, client, k))
         return
@@ -201,14 +202,14 @@ async def start_command(client: Client, message: Message):
 async def not_joined(client: Client, message: Message):
     buttons = [
         [
-            InlineKeyboardButton(text="Join Channel", url=client.invitelink)
+            InlineKeyboardButton(text="📢 Join Channel", url=client.invitelink)
         ]
     ]
     try:
         buttons.append(
             [
                 InlineKeyboardButton(
-                    text='Try Again',
+                    text='🔄 Try Again',
                     url=f"https://t.me/{client.username}?start={message.command[1]}"
                 )
             ]
@@ -241,7 +242,7 @@ async def get_users(client: Bot, message: Message):
         f"📊 <b>Nex Share — Database Stats</b>\n"
         f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
         f"👥 <b>Total Users:</b>   <code>{total}</code>\n"
-        f"🛰 <b>System Status:</b> <code>Active</code> 🟢\n"
+        f"🟢 <b>Bot Status:</b>     <code>Active</code>\n"
         f"🧠 <b>Database:</b>      <code>MongoDB Atlas</code>"
     )
 
@@ -277,13 +278,13 @@ async def send_text(client: Bot, message: Message):
             total += 1
 
         status = (
-            f"🎯 <b>Broadcast Completed Successfully</b>\n"
+            f"🎯 <b>Broadcast Completed</b>\n"
             f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-            f"👥 <b>Total Users:</b>        <code>{total}</code>\n"
-            f"✅ <b>Successful:</b>         <code>{successful}</code>\n"
-            f"🚫 <b>Blocked Users:</b>      <code>{blocked}</code>\n"
-            f"🚮 <b>Deleted Accounts:</b>   <code>{deleted}</code>\n"
-            f"☢️ <b>Unsuccessful:</b>      <code>{unsuccessful}</code>"
+            f"👥 <b>Total Target:</b>     <code>{total}</code>\n"
+            f"✅ <b>Successful:</b>       <code>{successful}</code>\n"
+            f"🚫 <b>Blocked:</b>          <code>{blocked}</code>\n"
+            f"🚮 <b>Deleted Accounts:</b> <code>{deleted}</code>\n"
+            f"⚠️ <b>Failed/Other:</b>     <code>{unsuccessful}</code>"
         )
 
         return await pls_wait.edit(status)
@@ -292,7 +293,7 @@ async def send_text(client: Bot, message: Message):
         msg = await message.reply(
             f"⚠️ <b>Action Required</b>\n"
             f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-            f"Reply to any message and use the /broadcast command to send it. 🔊", quote=False)
+            f"Reply to any message and use the <code>/broadcast</code> command to send it. 🔊", quote=False)
         await asyncio.sleep(8)
         await msg.delete()
 
@@ -304,7 +305,7 @@ async def delete_files(messages, client, k):
         except Exception as e:
             print(f"The Attempt to Delete The Media {msg.id} Was Unsuccessful: {e}")
     await k.edit_text(
-        f"✅ <b>Delivery Finished</b>\n"
+        f"✅ <b>Files Deleted</b>\n"
         f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-        f"Your video / file was successfully deleted for security! 🔐"
+        f"Your files have been automatically deleted for security! 🔐"
             )
