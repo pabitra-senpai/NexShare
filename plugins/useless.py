@@ -12,7 +12,7 @@ from helper_func import get_readable_time
 @Bot.on_message(filters.command("uptime"))
 async def show_uptime(bot: Bot, message: Message):
     start_time = time.time()
-    temp_msg = await message.reply_text("<b><i>⏱️ Checking System...</i></b>", quote=True)
+    temp_msg = await message.reply_text("⏳ <b>Checking system health...</b>", quote=True)
 
     await asyncio.sleep(1)
 
@@ -22,15 +22,13 @@ async def show_uptime(bot: Bot, message: Message):
     delta = now - bot.uptime
     uptime_str = get_readable_time(delta.seconds)
 
-    text = f"""
-<b><i>🏓 System Stats !!</i></b>
+    text = f"""🏓 <b>System Stats</b>
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+⏱️ <b>Ping:</b>    <code>{ping_ms:.2f} ms</code>
+⏳ <b>Uptime:</b>  <code>{uptime_str}</code>
 
-<b><i>⏱️ Ping:</i></b> <code>{ping_ms:.2f} ms</code>
-<b><i>⏳ Uptime:</i></b> <code>{uptime_str}</code>
-
-<b><i>🍕 Powered By Vibes & Pizza !!</i></b>
-<b><i>@MyselfNeon</i></b>
-"""
+🍕 <i>Powered By Vibes & Pizza !!</i>
+<i>@MyselfNeon</i>"""
     await temp_msg.edit(text)
 
 # ===========================
@@ -39,9 +37,9 @@ async def show_uptime(bot: Bot, message: Message):
 @Bot.on_message(filters.private & filters.incoming & ~filters.user(ADMINS) & ~filters.command(["uptime", "start", "id"]))
 async def auto_reply(_, message: Message):
     if USER_REPLY_TEXT:
-        reply_text = f"""
-👤 <b><i>Yo, {message.from_user.first_name} there !</i></b>
-
-{USER_REPLY_TEXT}
-"""
+        reply_text = (
+            f"👤 <b>Hello, {message.from_user.first_name}!</b>\n"
+            f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+            f"{USER_REPLY_TEXT}"
+        )
         await message.reply_text(reply_text)
