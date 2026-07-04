@@ -6,7 +6,7 @@ from bot import Bot
 from config import ADMINS, CHANNEL_ID, DISABLE_CHANNEL_BUTTON
 from helper_func import encode
 
-@Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean']))
+@Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id']))
 async def channel_post(client: Client, message: Message):
     if not (message.document or message.video or message.audio or message.voice or message.video_note or message.photo or message.animation or message.sticker):
         return
@@ -56,3 +56,4 @@ async def new_post(client: Client, message: Message):
     except Exception as e:
         print(e)
         pass
+        
