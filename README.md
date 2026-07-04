@@ -104,8 +104,8 @@ NEXSHARE-exp/
 ### Local install
 
 ```bash
-git clone https://github.com/<your-username>/NEXSHARE-exp.git
-cd NEXSHARE-exp
+git clone https://github.com/pabitra-senpai/NEXSHARE.git
+cd NEXSHARE
 pip install -r requirements.txt
 cp .env.example .env    # fill in your values
 python3 main.py
