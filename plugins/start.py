@@ -179,7 +179,7 @@ async def start_command(client: Client, message: Message):
         reply_markup = InlineKeyboardMarkup(
             [
                 [
-                    InlineKeyboardButton("💖 Updates", url="https://t.me/NeonFiles"),
+                    InlineKeyboardButton("💖 Updates", url="https://t.me/Nex_Botz"),
                     InlineKeyboardButton("😎 About", callback_data="about")
                 ]
             ]
