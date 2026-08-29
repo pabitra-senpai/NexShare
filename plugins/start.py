@@ -6,7 +6,7 @@ from pyrogram.errors import FloodWait, UserIsBlocked, InputUserDeactivated
 
 from bot import Bot
 from config import ADMINS, FORCE_MSG, START_MSG, START_IMAGE, CUSTOM_CAPTION, DISABLE_CHANNEL_BUTTON, PROTECT_CONTENT, FILE_AUTO_DELETE
-from helper_func import subscribed, encode, decode, get_messages
+from helper_func import subscribed, encode, decode, get_messages, esc
 from database.database import add_user, del_user, full_userbase, present_user
 
 file_auto_delete = humanize.naturaldelta(FILE_AUTO_DELETE)
@@ -51,11 +51,14 @@ async def start_command(client: Client, message: Message):
                 except:
                     return
 
-            temp_msg = await message.reply("⏳ <b>Processing request, please wait...</b>")
+            temp_msg = await message.reply("⏳ <b>Processing Request…</b>\n\nFetching your file, please wait.")
             try:
                 messages = await get_messages(client, ids)
             except:
-                await message.reply_text("❌ <b>Something went wrong while retrieving files!</b>")
+                await message.reply_text(
+                    "✗ <b>Something Went Wrong</b>\n\nWe couldn't retrieve your file right now.\n\n"
+                    "<blockquote>Please try the link again in a moment.</blockquote>"
+                )
                 return
             await temp_msg.delete()
 
@@ -94,10 +97,11 @@ async def start_command(client: Client, message: Message):
 
             k = await client.send_message(
                 chat_id=message.from_user.id,
-                text=f"⏳ <b>Temporary Delivery</b>\n"
-                     f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-                     f"⏰ <b>Expires in:</b> <code>{file_auto_delete}</code>\n\n"
-                     f"<i>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</i>"
+                text=(
+                    "⏳ <b>Temporary Delivery</b>\n\n"
+                    f"⏰ <b>Expires in:</b> <code>{esc(file_auto_delete)}</code>\n\n"
+                    "<blockquote>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</blockquote>"
+                )
             )
 
             asyncio.create_task(delete_files(sent_msgs, client, k))
@@ -125,11 +129,14 @@ async def start_command(client: Client, message: Message):
                 ids = [int(int(argument[1]) / abs(client.db_channel.id))]
             except:
                 return
-        temp_msg = await message.reply("⏳ <b>Processing request, please wait...</b>")
+        temp_msg = await message.reply("⏳ <b>Processing Request…</b>\n\nFetching your file, please wait.")
         try:
             messages = await get_messages(client, ids)
         except:
-            await message.reply_text("❌ <b>Something went wrong while retrieving files!</b>")
+            await message.reply_text(
+                "✗ <b>Something Went Wrong</b>\n\nWe couldn't retrieve your file right now.\n\n"
+                "<blockquote>Please try the link again in a moment.</blockquote>"
+            )
             return
         await temp_msg.delete()
 
@@ -168,10 +175,11 @@ async def start_command(client: Client, message: Message):
 
         k = await client.send_message(
             chat_id=message.from_user.id,
-            text=f"⏳ <b>Temporary Delivery</b>\n"
-                 f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-                 f"⏰ <b>Expires in:</b> <code>{file_auto_delete}</code>\n\n"
-                 f"<i>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</i>"
+            text=(
+                "⏳ <b>Temporary Delivery</b>\n\n"
+                f"⏰ <b>Expires in:</b> <code>{esc(file_auto_delete)}</code>\n\n"
+                "<blockquote>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</blockquote>"
+            )
         )
         asyncio.create_task(delete_files(sent_msgs, client, k))
         return
@@ -237,17 +245,16 @@ async def not_joined(client: Client, message: Message):
 @Bot.on_message(filters.command("users") & filters.private)
 async def get_users(client: Bot, message: Message):
     msg = await message.reply_text(
-        "⏳ <b>Preparing database statistics...</b>", quote=False)
+        "⏳ <b>Preparing Database Statistics…</b>", quote=False)
 
     users = await full_userbase()
     total = len(users)
 
     await msg.edit(
-        f"📊 <b>Nex Share — Database Stats</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-        f"👥 <b>Total Users:</b>   <code>{total}</code>\n"
-        f"🟢 <b>Bot Status:</b>     <code>Active</code>\n"
-        f"🧠 <b>Database:</b>      <code>MongoDB Atlas</code>"
+        "📊 <b>Nex Share — Database Stats</b>\n\n"
+        f"👥 <b>Total Users:</b> <code>{total}</code>\n"
+        "🟢 <b>Bot Status:</b> <code>Active</code>\n"
+        "🧠 <b>Database:</b> <code>MongoDB Atlas</code>"
     )
 
 @Bot.on_message(filters.private & filters.command('broadcast') & filters.user(ADMINS))
@@ -261,7 +268,7 @@ async def send_text(client: Bot, message: Message):
         deleted = 0
         unsuccessful = 0
 
-        pls_wait = await message.reply("⏳ <b>Broadcasting message to all users...</b>", quote=False)
+        pls_wait = await message.reply("⏳ <b>Broadcasting Message…</b>\n\nSending to all users, please wait.", quote=False)
         for chat_id in query:
             try:
                 await broadcast_msg.copy(chat_id)
@@ -282,22 +289,21 @@ async def send_text(client: Bot, message: Message):
             total += 1
 
         status = (
-            f"🎯 <b>Broadcast Completed</b>\n"
-            f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-            f"👥 <b>Total Target:</b>     <code>{total}</code>\n"
-            f"✅ <b>Successful:</b>       <code>{successful}</code>\n"
-            f"🚫 <b>Blocked:</b>          <code>{blocked}</code>\n"
+            "🎯 <b>Broadcast Completed</b>\n\n"
+            f"👥 <b>Total Target:</b> <code>{total}</code>\n"
+            f"✓ <b>Successful:</b> <code>{successful}</code>\n"
+            f"🚫 <b>Blocked:</b> <code>{blocked}</code>\n"
             f"🚮 <b>Deleted Accounts:</b> <code>{deleted}</code>\n"
-            f"⚠️ <b>Failed/Other:</b>     <code>{unsuccessful}</code>"
+            f"⚠️ <b>Failed/Other:</b> <code>{unsuccessful}</code>"
         )
 
         return await pls_wait.edit(status)
 
     else:
         msg = await message.reply(
-            f"⚠️ <b>Action Required</b>\n"
-            f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-            f"Reply to any message and use the <code>/broadcast</code> command to send it. 🔊", quote=False)
+            "⚠ <b>Action Required</b>\n\n"
+            "Reply to any message with <code>/broadcast</code> to send it to all users. 🔊",
+            quote=False)
         await asyncio.sleep(8)
         await msg.delete()
 
@@ -309,7 +315,6 @@ async def delete_files(messages, client, k):
         except Exception as e:
             print(f"The Attempt to Delete The Media {msg.id} Was Unsuccessful: {e}")
     await k.edit_text(
-        f"✅ <b>Files Deleted</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-        f"Your files have been automatically deleted for security! 🔐"
-            )
+        "✓ <b>Files Deleted</b>\n\n"
+        "Your files have been automatically removed for security. 🔐"
+    )

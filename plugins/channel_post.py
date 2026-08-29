@@ -4,7 +4,7 @@ from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from pyrogram.errors import FloodWait
 from bot import Bot
 from config import ADMINS, CHANNEL_ID, DISABLE_CHANNEL_BUTTON
-from helper_func import encode, get_file_details
+from helper_func import encode, get_file_details, esc
 from database.database import add_file
 
 @Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id','files','file','setcmd']))
@@ -12,7 +12,7 @@ async def channel_post(client: Client, message: Message):
     if not (message.document or message.video or message.audio or message.voice or message.video_note or message.photo or message.animation or message.sticker):
         return
 
-    reply_text = await message.reply_text("⏳ <b>Processing file, please wait...</b>", quote=True)
+    reply_text = await message.reply_text("⏳ <b>Processing File…</b>\n\nIndexing your upload, please wait.", quote=True)
     try:
         post_message = await message.copy(chat_id=client.db_channel.id, disable_notification=True)
     except FloodWait as e:
@@ -20,7 +20,10 @@ async def channel_post(client: Client, message: Message):
         post_message = await message.copy(chat_id=client.db_channel.id, disable_notification=True)
     except Exception as e:
         print(e)
-        await reply_text.edit_text("❌ <b>Something went wrong! Please try again.</b>")
+        await reply_text.edit_text(
+            "✗ <b>Something Went Wrong</b>\n\nThe file couldn't be indexed.\n\n"
+            "<blockquote>Please try uploading it again.</blockquote>"
+        )
         return
 
     converted_id = post_message.id * abs(client.db_channel.id)
@@ -37,8 +40,8 @@ async def channel_post(client: Client, message: Message):
     reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
 
     await reply_text.edit(
-        f"✅ <b>File Indexed Successfully</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+        "✓ <b>File Indexed Successfully</b>\n\n"
+        f"📄 <b>File:</b> <code>{esc(file_name)}</code>\n"
         f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
         reply_markup=reply_markup,
         disable_web_page_preview=True

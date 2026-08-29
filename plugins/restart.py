@@ -28,17 +28,17 @@ async def perform_restart(client):
 @Bot.on_message(filters.command("restart") & filters.user(MYSELFNEON))
 async def restart_bot(client, message):
     # Send initial start message
-    msg = await message.reply_text("♻️ Restart initiated...\n\nStarting process:", quote=True)
+    msg = await message.reply_text("♻️ <b>Restart Initiated</b>\n\n◌ Starting process…", quote=True)
 
     steps = [
-        "⏳ Cancelling all ongoing tasks...",
-        "🗑 Clearing temporary folders...",
-        "🔄 Stopping bot and triggering server restart..."
+        "⏳ Cancelling all ongoing tasks…",
+        "🗑 Clearing temporary folders…",
+        "🔄 Stopping bot and triggering server restart…"
     ]
 
     # Step 1: Cancel all ongoing tasks
     await asyncio.sleep(0.5)
-    await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[0]}")
+    await msg.edit_text(f"♻️ <b>Restart Initiated</b>\n\n{steps[0]}")
     for task in ongoing_tasks[:]:
         if task != asyncio.current_task():  # Do not cancel our own restart task
             task.cancel()
@@ -46,7 +46,7 @@ async def restart_bot(client, message):
     await asyncio.sleep(1)
 
     # Step 2: Clear temporary folders
-    await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[1]}")
+    await msg.edit_text(f"♻️ <b>Restart Initiated</b>\n\n{steps[1]}")
     for folder in TEMP_FOLDERS:
         if os.path.exists(folder):
             for file in os.listdir(folder):
@@ -57,7 +57,7 @@ async def restart_bot(client, message):
     await asyncio.sleep(1)
 
     # Step 3: Trigger restart message
-    await msg.edit_text(f"♻️ Restart initiated...\n\n{steps[2]}")
+    await msg.edit_text(f"♻️ <b>Restart Initiated</b>\n\n{steps[2]}")
     await asyncio.sleep(1)
 
     try:

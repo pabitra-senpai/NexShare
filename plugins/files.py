@@ -4,7 +4,7 @@ from pyrogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineK
 
 from bot import Bot
 from config import ADMINS
-from helper_func import humanbytes
+from helper_func import humanbytes, esc
 from database.database import get_user_files, get_file_record, delete_file_record
 
 PER_PAGE = 10
@@ -29,7 +29,6 @@ async def build_files_view(user_id: int, page: int):
 
     lines = [
         "📦 <b>Your Generated Links</b>",
-        "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄",
         f"🗂 <b>Total:</b> <code>{total}</code>",
         "",
     ]
@@ -41,7 +40,7 @@ async def build_files_view(user_id: int, page: int):
         row = []
         for idx, f in enumerate(files, start=1):
             size_txt = f" ({humanbytes(f.get('file_size'))})" if f.get("file_size") else ""
-            lines.append(f"{idx}. {kind_label(f.get('kind'))}{truncate(f.get('file_name'))}{size_txt}")
+            lines.append(f"{idx}. {kind_label(f.get('kind'))}{esc(truncate(f.get('file_name')))}{esc(size_txt)}")
             row.append(InlineKeyboardButton(str(idx), callback_data=f"flopen_{f['_id']}_{page}"))
             if len(row) == BUTTONS_PER_ROW:
                 keyboard.append(row)
@@ -49,10 +48,11 @@ async def build_files_view(user_id: int, page: int):
         if row:
             keyboard.append(row)
         lines.append("")
-        lines.append("┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄")
-        lines.append(f"Page {page}/{total_pages} • Showing {len(files)} of {total}")
+        lines.append(f"<blockquote>Page {page}/{total_pages} • Showing {len(files)} of {total}</blockquote>")
     else:
-        lines.append("No links generated yet — use /genlink, /batch, /rbatch, or just send a file.")
+        lines.append("You haven't generated any links yet.")
+        lines.append("")
+        lines.append("<blockquote>Use /genlink, /batch, /rbatch, or just send a file.</blockquote>")
 
     if total > PER_PAGE:
         keyboard.append(
@@ -91,8 +91,7 @@ async def files_open(client: Client, query: CallbackQuery):
         return await query.answer("Not found.", show_alert=True)
 
     text = (
-        f"🔗 <b>{kind_label(record.get('kind'))}{record.get('file_name') or 'File'}</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+        f"🔗 <b>{kind_label(record.get('kind'))}{esc(record.get('file_name') or 'File')}</b>\n\n"
         f"<code>{record['link']}</code>"
     )
     keyboard = InlineKeyboardMarkup(

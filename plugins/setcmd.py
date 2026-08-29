@@ -2,6 +2,7 @@ from pyrogram import filters, Client
 from pyrogram.types import Message, BotCommand
 from bot import Bot
 from config import OWNER_ID
+from helper_func import esc
 
 # Edit this list to control what shows up in Telegram's "/" command menu.
 # Keep it to commands every user can actually run — admin-only commands
@@ -25,10 +26,14 @@ async def set_commands(client: Client, message: Message):
             commands.append(BotCommand(cmd.strip(), desc.strip()))
 
     if not commands:
-        return await message.reply_text("❌ <b>No commands found in the configuration list.</b>")
+        return await message.reply_text(
+            "✗ <b>No Commands Found</b>\n\nThe configuration list is empty."
+        )
 
     try:
         await client.set_bot_commands(commands)
-        await message.reply_text(f"✅ <b>Success! Updated {len(commands)} commands.</b>")
+        await message.reply_text(
+            f"✓ <b>Command Menu Updated</b>\n\n{len(commands)} commands are now live."
+        )
     except Exception as e:
-        await message.reply_text(f"❌ <b>Error:</b> <code>{e}</code>")
+        await message.reply_text(f"✗ <b>Error:</b> <code>{esc(e)}</code>")

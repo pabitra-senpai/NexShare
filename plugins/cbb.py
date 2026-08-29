@@ -4,12 +4,11 @@ from config import OWNER_ID, ADMINS, START_MSG, START_IMAGE
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 
 HELP_TEXT = (
-    "🆘 <b>How To Use</b>\n"
-    "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+    "🆘 <b>How To Use</b>\n\n"
     "• Tap a share link you were sent — the bot delivers the file straight to this chat.\n"
     "• Delivered files auto-delete after a while, so save or forward them quickly.\n"
     "• If a link says you need to join a channel first, tap <b>📢 Join Channel</b>, then hit the link again.\n\n"
-    "<i>Tap 📜 Commands below to see everything the bot can do.</i>"
+    "<blockquote>Tap 📜 Commands below to see everything the bot can do.</blockquote>"
 )
 
 # (command, description) — shown to everyone
@@ -58,14 +57,13 @@ async def cb_handler(client: Bot, query: CallbackQuery):
 
         await query.message.edit_caption(
             caption=(
-                f"🤖 <b>Bot Specifications</b>\n"
-                f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-                f"🏷 <b>Bot Name:</b>   <a href='https://t.me/{bot_username}'><b>{bot_username}</b></a>\n"
-                f"📚 <b>Library:</b>    <code>Pyrogram {__version__}</code>\n"
-                f"🐍 <b>Language:</b>   <code>Python 3</code>\n"
-                f"🚀 <b>Server:</b>     <a href='https://render.com'><b>Render</b></a>\n"
-                f"📢 <b>Channel:</b>    <a href='https://t.me/AnidubflixHouse'><b>Anidubflix House</b></a>\n"
-                f"🧑‍💻 <b>Developer:</b>  <a href='tg://user?id={OWNER_ID}'><b>Sabitoᶜʰᵃⁿ</b></a>"
+                f"🤖 <b>Bot Specifications</b>\n\n"
+                f"🏷 <b>Bot Name:</b> <a href='https://t.me/{bot_username}'><b>{bot_username}</b></a>\n"
+                f"📚 <b>Library:</b> <code>Pyrogram {__version__}</code>\n"
+                f"🐍 <b>Language:</b> <code>Python 3</code>\n"
+                f"🚀 <b>Server:</b> <a href='https://render.com'><b>Render</b></a>\n"
+                f"📢 <b>Channel:</b> <a href='https://t.me/AnidubflixHouse'><b>Anidubflix House</b></a>\n"
+                f"🧑‍💻 <b>Developer:</b> <a href='tg://user?id={OWNER_ID}'><b>Sabitoᶜʰᵃⁿ</b></a>"
             ),
             reply_markup=InlineKeyboardMarkup(
                 [
@@ -91,7 +89,7 @@ async def cb_handler(client: Bot, query: CallbackQuery):
         )
 
     elif data == "commands":
-        lines = ["📜 <b>Available Commands</b>", "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄", "", "👤 <b>Everyone</b>"]
+        lines = ["❖ <b>Available Commands</b>", "", "👤 <b>Everyone</b>"]
         for cmd, desc in USER_COMMANDS:
             lines.append(f"<code>/{cmd}</code> — {desc}")
 

@@ -13,10 +13,9 @@ async def batch(client: Client, message: Message):
     while True:
         try:
             first_message = await client.ask(
-                text="📤 <b>Batch Mode — Step 1</b>\n"
-                     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                text="📤 <b>Batch Mode — Step 1 of 2</b>\n\n"
                      "Forward the <b>first message</b> from DB Channel (with quotes) or send the channel post link.\n\n"
-                     "<i>🚫 Send /cancel to abort current task.</i>",
+                     "<blockquote>🚫 Send /cancel to abort this task.</blockquote>",
                 chat_id=message.from_user.id,
                 filters=((filters.forwarded | (filters.text & ~filters.forwarded)) & ~filters.command("cancel")),
                 timeout=60
@@ -28,8 +27,7 @@ async def batch(client: Client, message: Message):
             break
         else:
             await first_message.reply(
-                "❌ <b>Invalid Post</b>\n"
-                "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                "✗ <b>Invalid Post</b>\n\n"
                 "This forwarded post or link is not from my designated DB Channel. Please try again.",
                 quote=True
             )
@@ -38,10 +36,9 @@ async def batch(client: Client, message: Message):
     while True:
         try:
             second_message = await client.ask(
-                text="📤 <b>Batch Mode — Step 2</b>\n"
-                     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                text="📤 <b>Batch Mode — Step 2 of 2</b>\n\n"
                      "Forward the <b>last message</b> from DB Channel (with quotes) or send the channel post link.\n\n"
-                     "<i>🚫 Send /cancel to abort current task.</i>",
+                     "<blockquote>🚫 Send /cancel to abort this task.</blockquote>",
                 chat_id=message.from_user.id,
                 filters=((filters.forwarded | (filters.text & ~filters.forwarded)) & ~filters.command("cancel")),
                 timeout=60
@@ -53,8 +50,7 @@ async def batch(client: Client, message: Message):
             break
         else:
             await second_message.reply(
-                "❌ <b>Invalid Post</b>\n"
-                "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                "✗ <b>Invalid Post</b>\n\n"
                 "This forwarded post or link is not from my designated DB Channel. Please try again.",
                 quote=True
             )
@@ -75,8 +71,7 @@ async def batch(client: Client, message: Message):
         [[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
     await second_message.reply_text(
-        f"✅ <b>Batch Link Generated</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+        "✓ <b>Batch Link Generated</b>\n\n"
         f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
         quote=True,
         reply_markup=reply_markup
@@ -87,10 +82,9 @@ async def rbatch(client: Client, message: Message):
     while True:
         try:
             first_message = await client.ask(
-                text="🔐 <b>Restricted Batch — Step 1</b>\n"
-                     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                text="🔐 <b>Restricted Batch — Step 1 of 2</b>\n\n"
                      "Forward the <b>first message</b> from DB Channel (with quotes) or send the channel post link.\n\n"
-                     "<i>🚫 Send /cancel to abort current task.</i>",
+                     "<blockquote>🚫 Send /cancel to abort this task.</blockquote>",
                 chat_id=message.from_user.id,
                 filters=((filters.forwarded | (filters.text & ~filters.forwarded)) & ~filters.command("cancel")),
                 timeout=60
@@ -102,8 +96,7 @@ async def rbatch(client: Client, message: Message):
             break
         else:
             await first_message.reply(
-                "❌ <b>Invalid Post</b>\n"
-                "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                "✗ <b>Invalid Post</b>\n\n"
                 "This forwarded post or link is not from my designated DB Channel. Please try again.",
                 quote=True
             )
@@ -112,10 +105,9 @@ async def rbatch(client: Client, message: Message):
     while True:
         try:
             second_message = await client.ask(
-                text="🔐 <b>Restricted Batch — Step 2</b>\n"
-                     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                text="🔐 <b>Restricted Batch — Step 2 of 2</b>\n\n"
                      "Forward the <b>last message</b> from DB Channel (with quotes) or send the channel post link.\n\n"
-                     "<i>🚫 Send /cancel to abort current task.</i>",
+                     "<blockquote>🚫 Send /cancel to abort this task.</blockquote>",
                 chat_id=message.from_user.id,
                 filters=((filters.forwarded | (filters.text & ~filters.forwarded)) & ~filters.command("cancel")),
                 timeout=60
@@ -127,8 +119,7 @@ async def rbatch(client: Client, message: Message):
             break
         else:
             await second_message.reply(
-                "❌ <b>Invalid Post</b>\n"
-                "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                "✗ <b>Invalid Post</b>\n\n"
                 "This forwarded post or link is not from my designated DB Channel. Please try again.",
                 quote=True
             )
@@ -149,8 +140,7 @@ async def rbatch(client: Client, message: Message):
         [[InlineKeyboardButton("🖇️ Share Restricted URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
     await second_message.reply_text(
-        f"✅ <b>Restricted Batch Link Generated</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+        "✓ <b>Restricted Batch Link Generated</b>\n\n"
         f"🔗 <b>Restricted Link:</b>\n<code>{link}</code>",
         quote=True,
         reply_markup=reply_markup
@@ -161,10 +151,9 @@ async def link_generator(client: Client, message: Message):
     while True:
         try:
             channel_message = await client.ask(
-                text="📤 <b>Single Link Generator</b>\n"
-                     "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                text="📤 <b>Single Link Generator</b>\n\n"
                      "Forward any message from DB Channel (with quotes) or send the channel post link.\n\n"
-                     "<i>🚫 Send /cancel to abort current task.</i>",
+                     "<blockquote>🚫 Send /cancel to abort this task.</blockquote>",
                 chat_id=message.from_user.id,
                 filters=((filters.forwarded | (filters.text & ~filters.forwarded)) & ~filters.command("cancel")),
                 timeout=60
@@ -176,8 +165,7 @@ async def link_generator(client: Client, message: Message):
             break
         else:
             await channel_message.reply(
-                "❌ <b>Invalid Post</b>\n"
-                "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+                "✗ <b>Invalid Post</b>\n\n"
                 "This forwarded post or link is not from my designated DB Channel. Please try again.",
                 quote=True
             )
@@ -194,8 +182,7 @@ async def link_generator(client: Client, message: Message):
         [[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
     await channel_message.reply_text(
-        f"✅ <b>Link Generated Successfully</b>\n"
-        f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+        "✓ <b>Link Generated Successfully</b>\n\n"
         f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
         quote=True,
         reply_markup=reply_markup
@@ -210,15 +197,13 @@ async def cancel_process(client: Client, message: Message):
         task.cancel()
         del ACTIVE_TASKS[user_id]
         await message.reply_text(
-            "✅ <b>Session Cancelled</b>\n"
-            "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+            "✓ <b>Session Cancelled</b>\n\n"
             "Your ongoing process has been aborted successfully.",
             quote=True
         )
     else:
         await message.reply_text(
-            "⚠️ <b>No Active Session</b>\n"
-            "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+            "⚠ <b>No Active Session</b>\n\n"
             "There is no active task to cancel.",
             quote=True
         )
