@@ -31,6 +31,7 @@
 
 - 🔗 **Instant Link Generation** — Forward a file, get a permanent share link back.
 - 📦 **Batch Links** — Bundle a whole range of posts into a single shareable link (`/batch`, `/rbatch`).
+- 🗂️ **/files — Your Link History** — every link an admin generates (via `/genlink`, `/batch`, `/rbatch`, or just sending a file) is indexed against that admin; `/files` gives a paginated list to reopen, re-share, or forget old links without digging through chat history.
 - ⏳ **Auto-Delete Delivery** — Delivered files self-destruct from the user's chat after a configurable timer, keeping shares temporary and secure.
 - 🔒 **Force Subscribe** — Require users to join your channel before unlocking any file.
 - 🎨 **Fully Customisable** — Welcome message, force-sub message, captions, and start image are all configurable without touching code.
@@ -73,6 +74,7 @@ NEXSHARE-exp/
 │   ├── start.py                # /start, /users, /broadcast
 │   ├── link_generator.py       # /genlink, /batch, /rbatch, /cancel
 │   ├── channel_post.py         # Auto-index admin-sent files into the DB channel
+│   ├── files.py                  # /files — per-admin generated-link history
 │   ├── route.py                  # aiohttp routes (health check page)
 │   ├── restart.py                # /restart — live in-place restart
 │   ├── user_id.py                # /id
@@ -198,6 +200,7 @@ start     - Start the bot, or retrieve shared post(s) via a link
 genlink   - Create a share link for a single post
 batch     - Create a share link for a range of posts
 rbatch    - Create a share link with restrictions (reversed range)
+files     - Browse links you've generated (admin only, paginated)
 users     - View bot/database statistics
 broadcast - Broadcast a message to every bot user
 uptime    - Check bot uptime & latency
