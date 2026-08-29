@@ -181,6 +181,10 @@ async def start_command(client: Client, message: Message):
                 [
                     InlineKeyboardButton("💖 Updates", url="https://t.me/Nex_Botz"),
                     InlineKeyboardButton("😎 About", callback_data="about")
+                ],
+                [
+                    InlineKeyboardButton("🆘 Help", callback_data="help"),
+                    InlineKeyboardButton("📜 Commands", callback_data="commands")
                 ]
             ]
         )
