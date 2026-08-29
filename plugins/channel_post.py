@@ -7,7 +7,7 @@ from config import ADMINS, CHANNEL_ID, DISABLE_CHANNEL_BUTTON
 from helper_func import encode, get_file_details
 from database.database import add_file
 
-@Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id']))
+@Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id','files','file','setcmd']))
 async def channel_post(client: Client, message: Message):
     if not (message.document or message.video or message.audio or message.voice or message.video_note or message.photo or message.animation or message.sticker):
         return
@@ -63,4 +63,4 @@ async def new_post(client: Client, message: Message):
     except Exception as e:
         print(e)
         pass
-        
+
