@@ -82,6 +82,60 @@ async def get_message_id(client, message):
     else:
         return 0
 
+def get_file_details(message):
+    """
+    Pulls a display name, size, and mime type out of whatever kind of
+    media a message carries (document/video/audio/voice/video_note/
+    photo/animation/sticker). Falls back to a generic label for media
+    types (photo, sticker, voice...) that don't carry a file_name.
+    Returns (file_name, file_size, mime_type) — file_name is never
+    None, so callers can always display something.
+    """
+    media = (
+        message.document or message.video or message.audio or message.voice or
+        message.video_note or message.animation or message.sticker or
+        (message.photo if message.photo else None)
+    )
+    if not media:
+        return "File", 0, ""
+
+    file_name = getattr(media, "file_name", None)
+    if not file_name:
+        if message.video:
+            file_name = "Video"
+        elif message.audio:
+            file_name = "Audio"
+        elif message.voice:
+            file_name = "Voice Message"
+        elif message.video_note:
+            file_name = "Video Note"
+        elif message.photo:
+            file_name = "Photo"
+        elif message.animation:
+            file_name = "GIF"
+        elif message.sticker:
+            file_name = "Sticker"
+        else:
+            file_name = "File"
+
+    file_size = getattr(media, "file_size", 0) or 0
+    mime_type = getattr(media, "mime_type", "") or ""
+    return file_name, file_size, mime_type
+
+
+def humanbytes(size):
+    if not size:
+        return ""
+    power = 2 ** 10
+    n = 0
+    units = {0: "", 1: "K", 2: "M", 3: "G", 4: "T"}
+    size = float(size)
+    while size > power and n < 4:
+        size /= power
+        n += 1
+    return f"{round(size, 2)} {units[n]}B"
+
+
 def get_readable_time(seconds: int) -> str:
     count = 0
     up_time = ""
