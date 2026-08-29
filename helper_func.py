@@ -1,4 +1,5 @@
 import base64
+import html
 import re
 import asyncio
 from pyrogram import filters
@@ -6,6 +7,18 @@ from pyrogram.enums import ChatMemberStatus
 from config import FORCE_SUB_CHANNEL, ADMINS
 from pyrogram.errors.exceptions.bad_request_400 import UserNotParticipant
 from pyrogram.errors import FloodWait
+
+
+def esc(text) -> str:
+    """
+    HTML-escape dynamic content before it's placed inside an HTML-parsed
+    Telegram message (file names, user names, exception text, etc.), so
+    stray <, >, or & characters can't break formatting or produce a
+    Telegram parse error.
+    """
+    if text is None:
+        return ""
+    return html.escape(str(text))
 
 async def is_subscribed(filter, client, update):
     if not FORCE_SUB_CHANNEL:

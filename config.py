@@ -37,29 +37,30 @@ CUSTOM_CAPTION = os.environ.get(
 PROTECT_CONTENT = os.environ.get("PROTECT_CONTENT", "False") == "True"
 DISABLE_CHANNEL_BUTTON = os.environ.get("DISABLE_CHANNEL_BUTTON", "True") == "True"
 
-BOT_UPTIME_TEXT = "<b><i>Bot Uptime</i> :</b>\n{uptime}"
-USER_REPLY_TEXT = "⛔ <b>Access Denied</b>\n┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\nYou are not authorized to use this bot."
+BOT_UPTIME_TEXT = "⏱ <b>Bot Uptime</b>\n\n<code>{uptime}</code>"
+USER_REPLY_TEXT = (
+    "⚠ <b>Not Authorized</b>\n\n"
+    "You don't have permission to use this bot directly.\n\n"
+    "<blockquote>If you believe this is a mistake, contact the administrator.</blockquote>"
+)
 
 START_IMAGE = os.environ.get("START_IMAGE", "https://files.catbox.moe/uji1w4.png")
 
 START_MSG = os.environ.get(
     "START_MESSAGE",
-    "✦ <b>Welcome to Nex Share</b>\n"
-    "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-    "Hello {mention}! I am a high-speed file storage and link generator bot.\n\n"
-    "📥 <b>How to Use:</b>\n"
+    "✦ <b>Welcome to Nex Share</b>\n\n"
+    "Hello {mention}! I'm a high-speed file storage and link generator bot.\n\n"
+    "📥 <b>How to Use</b>\n"
     "• Send or forward any file to get a secure share link.\n"
     "• Anyone with that link can retrieve the file safely.\n\n"
-    "<i>⚡ Powered by @AnidubflixHouse</i>"
+    "<blockquote>⚡ Powered by @AnidubflixHouse</blockquote>"
 )
 
 FORCE_MSG = os.environ.get(
     "FORCE_SUB_MESSAGE",
-    "⛔ <b>Access Denied</b>\n"
-    "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
+    "⛔ <b>Access Restricted</b>\n\n"
     "You must join our official channel to download files from this bot.\n\n"
-    "1. Click the <b>📢 Join Channel</b> button below.\n"
-    "2. After joining, click on <b>🔄 Try Again</b>."
+    "<blockquote>1. Tap <b>📢 Join Channel</b> below.\n2. Then tap <b>🔄 Try Again</b>.</blockquote>"
 )
 
 # --- Logging (Console only) --- #

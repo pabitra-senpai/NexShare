@@ -14,6 +14,7 @@ from config import (
     API_HASH, API_ID, BOT_TOKEN, TG_BOT_WORKERS,
     FORCE_SUB_CHANNEL, CHANNEL_ID, PORT, LOG_CHANNEL, KEEP_ALIVE_URL
 )
+from helper_func import esc
 import pyrogram.utils
 import pyrogram
 
@@ -61,10 +62,9 @@ class Bot(Client):
             except Exception as a:
                 await self.send_message(
                     LOG_CHANNEL,
-                    f"❌ <b>Force Sub Link Error</b>\n"
-                    f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-                    f"Failed to fetch invite link for FORCE_SUB_CHANNEL.\n\n"
-                    f"⚠️ <b>Error:</b> <code>{a}</code>"
+                    "✗ <b>Force Sub Link Error</b>\n\n"
+                    "Failed to fetch the invite link for <code>FORCE_SUB_CHANNEL</code>.\n\n"
+                    f"<blockquote>⚠ <b>Error:</b> <code>{esc(a)}</code></blockquote>"
                 )
                 sys.exit()
 
@@ -75,23 +75,21 @@ class Bot(Client):
         except Exception as e:
             await self.send_message(
                 LOG_CHANNEL,
-                f"❌ <b>DB Channel Connection Error</b>\n"
-                f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-                f"Failed to connect to the DB channel.\n\n"
-                f"⚠️ <b>Error:</b> <code>{e}</code>\n"
-                f"📌 <b>Check CHANNEL_ID:</b> <code>{CHANNEL_ID}</code>"
+                "✗ <b>DB Channel Connection Error</b>\n\n"
+                "Failed to connect to the DB channel.\n\n"
+                f"⚠ <b>Error:</b> <code>{esc(e)}</code>\n"
+                f"📌 <b>Check CHANNEL_ID:</b> <code>{esc(CHANNEL_ID)}</code>"
             )
             sys.exit()
 
         # Bot Start Log
         now = datetime.now(IST)
         restart_text = (
-            f"🤖 <b>Bot Deployed / Restarted ♻️</b>\n"
-            f"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄\n"
-            f"🏷 <b>Bot:</b>      {bot_mention}\n"
-            f"📅 <b>Date:</b>     <code>{now.strftime('%d-%b-%Y')}</code>\n"
-            f"⏰ <b>Time:</b>     <code>{now.strftime('%I:%M %p')}</code>\n\n"
-            f"<i>⚡ @AnidubflixHouse</i>"
+            "🤖 <b>Bot Deployed / Restarted ♻️</b>\n\n"
+            f"🏷 <b>Bot:</b> {bot_mention}\n"
+            f"📅 <b>Date:</b> <code>{now.strftime('%d-%b-%Y')}</code>\n"
+            f"⏰ <b>Time:</b> <code>{now.strftime('%I:%M %p')}</code>\n\n"
+            "<blockquote>⚡ @AnidubflixHouse</blockquote>"
         )
         await self.send_message(LOG_CHANNEL, restart_text)
 
@@ -109,7 +107,7 @@ class Bot(Client):
     async def stop(self, *args):
         try:
             if self.is_connected:
-                await self.send_message(LOG_CHANNEL, "❌ <b>Bot Stopped!</b>")
+                await self.send_message(LOG_CHANNEL, "✗ <b>Bot Stopped</b>")
         except Exception as e:
             logging.error(f"Stop message failed: {e}")
         finally:
