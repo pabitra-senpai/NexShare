@@ -75,6 +75,7 @@ NEXSHARE-exp/
 │   ├── link_generator.py       # /genlink, /batch, /rbatch, /cancel
 │   ├── channel_post.py         # Auto-index admin-sent files into the DB channel
 │   ├── files.py                  # /files — per-admin generated-link history
+│   ├── setcmd.py                 # /setcmd — push the "/" command menu to Telegram (owner only)
 │   ├── route.py                  # aiohttp routes (health check page)
 │   ├── restart.py                # /restart — live in-place restart
 │   ├── user_id.py                # /id
@@ -207,6 +208,7 @@ uptime    - Check bot uptime & latency
 id        - Get your Telegram user/chat ID
 restart   - Hot-restart the bot (owner only)
 cancel    - Cancel any ongoing batch task
+setcmd    - Push the command menu to Telegram (owner only)
 ```
 
 ## ⚠️ Disclaimer
