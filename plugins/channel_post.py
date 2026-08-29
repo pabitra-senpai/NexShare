@@ -4,7 +4,8 @@ from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from pyrogram.errors import FloodWait
 from bot import Bot
 from config import ADMINS, CHANNEL_ID, DISABLE_CHANNEL_BUTTON
-from helper_func import encode
+from helper_func import encode, get_file_details
+from database.database import add_file
 
 @Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id']))
 async def channel_post(client: Client, message: Message):
@@ -26,6 +27,12 @@ async def channel_post(client: Client, message: Message):
     string = f"get-{converted_id}"
     base64_string = await encode(string)
     link = f"https://t.me/{client.username}?start={base64_string}"
+
+    file_name, file_size, _ = get_file_details(message)
+    try:
+        await add_file(message.from_user.id, post_message.id, file_name, file_size, link, kind="single")
+    except Exception as e:
+        print(f"Failed to index file record: {e}")
 
     reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
 

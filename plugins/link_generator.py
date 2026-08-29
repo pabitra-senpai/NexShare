@@ -2,7 +2,8 @@ from pyrogram import Client, filters
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from bot import Bot
 from config import ADMINS
-from helper_func import encode, get_message_id
+from helper_func import encode, get_message_id, get_file_details
+from database.database import add_file
 import asyncio
 
 ACTIVE_TASKS = {}
@@ -62,6 +63,14 @@ async def batch(client: Client, message: Message):
     string = f"get-{f_msg_id * abs(client.db_channel.id)}-{s_msg_id * abs(client.db_channel.id)}"
     base64_string = await encode(string)
     link = f"https://t.me/{client.username}?start={base64_string}"
+    try:
+        await add_file(
+            message.from_user.id, f_msg_id,
+            f"Batch ({f_msg_id}\u2013{s_msg_id})", 0, link,
+            kind="batch", end_msg_id=s_msg_id
+        )
+    except Exception as e:
+        print(f"Failed to index batch record: {e}")
     reply_markup = InlineKeyboardMarkup(
         [[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
@@ -128,6 +137,14 @@ async def rbatch(client: Client, message: Message):
     string = f"rget-{f_msg_id * abs(client.db_channel.id)}-{s_msg_id * abs(client.db_channel.id)}"
     base64_string = await encode(string)
     link = f"https://t.me/{client.username}?start={base64_string}"
+    try:
+        await add_file(
+            message.from_user.id, f_msg_id,
+            f"Restricted Batch ({f_msg_id}\u2013{s_msg_id})", 0, link,
+            kind="rbatch", end_msg_id=s_msg_id
+        )
+    except Exception as e:
+        print(f"Failed to index restricted batch record: {e}")
     reply_markup = InlineKeyboardMarkup(
         [[InlineKeyboardButton("🖇️ Share Restricted URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
@@ -168,6 +185,11 @@ async def link_generator(client: Client, message: Message):
 
     base64_string = await encode(f"get-{msg_id * abs(client.db_channel.id)}")
     link = f"https://t.me/{client.username}?start={base64_string}"
+    file_name, file_size, _ = get_file_details(channel_message)
+    try:
+        await add_file(message.from_user.id, msg_id, file_name, file_size, link, kind="single")
+    except Exception as e:
+        print(f"Failed to index file record: {e}")
     reply_markup = InlineKeyboardMarkup(
         [[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
