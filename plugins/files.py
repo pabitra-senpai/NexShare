@@ -1,10 +1,12 @@
 import math
+import asyncio
 from pyrogram import filters, Client
 from pyrogram.types import Message, CallbackQuery, InlineKeyboardMarkup, InlineKeyboardButton
+from pyrogram.errors import FloodWait
 
 from bot import Bot
-from config import ADMINS
-from helper_func import humanbytes, esc
+from config import ADMINS, PROTECT_CONTENT
+from helper_func import humanbytes, esc, get_messages
 from database.database import get_user_files, get_file_record, delete_file_record
 
 PER_PAGE = 10
@@ -22,10 +24,33 @@ def kind_label(kind: str) -> str:
     return {"single": "", "batch": "📦 ", "rbatch": "🔐 "}.get(kind, "")
 
 
+def id_range(start: int, end: int):
+    """
+    Expands a (start, end) DB-channel message-id pair into the full
+    list of ids in between — same forward/backward logic used when a
+    batch link is redeemed in plugins/start.py, so single/batch/rbatch
+    records can all be resolved to real message ids the same way.
+    """
+    if start == end:
+        return [start]
+    if start < end:
+        return list(range(start, end + 1))
+    return list(range(start, end - 1, -1))
+
+
 async def build_files_view(user_id: int, page: int):
+    page = max(page, 1)
     skip = (page - 1) * PER_PAGE
     files, total = await get_user_files(user_id, skip, PER_PAGE)
     total_pages = max(1, math.ceil(total / PER_PAGE))
+
+    # If the requested page no longer exists (e.g. the last item on the
+    # last page was just revoked/removed), clamp back into range and
+    # re-fetch instead of rendering an empty page while total > 0.
+    if page > total_pages:
+        page = total_pages
+        skip = (page - 1) * PER_PAGE
+        files, total = await get_user_files(user_id, skip, PER_PAGE)
 
     lines = [
         "📦 <b>Your Generated Links</b>",
@@ -34,7 +59,11 @@ async def build_files_view(user_id: int, page: int):
     ]
     keyboard = []
 
-    if files:
+    if total == 0:
+        lines.append("You haven't generated any links yet.")
+        lines.append("")
+        lines.append("<blockquote>Use /genlink, /batch, /rbatch, or just send a file.</blockquote>")
+    else:
         lines.append("Tap a number to reopen that link.")
         lines.append("")
         row = []
@@ -49,10 +78,6 @@ async def build_files_view(user_id: int, page: int):
             keyboard.append(row)
         lines.append("")
         lines.append(f"<blockquote>Page {page}/{total_pages} • Showing {len(files)} of {total}</blockquote>")
-    else:
-        lines.append("You haven't generated any links yet.")
-        lines.append("")
-        lines.append("<blockquote>Use /genlink, /batch, /rbatch, or just send a file.</blockquote>")
 
     if total > PER_PAGE:
         keyboard.append(
@@ -97,14 +122,122 @@ async def files_open(client: Client, query: CallbackQuery):
     keyboard = InlineKeyboardMarkup(
         [
             [InlineKeyboardButton("🖇️ Share URL", url=f"https://telegram.me/share/url?url={record['link']}")],
+            [InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}_{page}")],
             [
-                InlineKeyboardButton("🗑 Remove From List", callback_data=f"fldel_{file_db_id}_{page}"),
-                InlineKeyboardButton("⬅️ Back", callback_data=f"flpage_{page}"),
+                InlineKeyboardButton("🗑 Revoke", callback_data=f"flrevoke_{file_db_id}_{page}"),
+                InlineKeyboardButton("📋 Forget Only", callback_data=f"fldel_{file_db_id}_{page}"),
             ],
+            [InlineKeyboardButton("⬅️ Back", callback_data=f"flpage_{page}")],
         ]
     )
     await query.message.edit_text(text, reply_markup=keyboard, disable_web_page_preview=True)
     await query.answer()
+
+
+@Bot.on_callback_query(filters.regex(r"^flget_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+async def files_get(client: Client, query: CallbackQuery):
+    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    record = await get_file_record(file_db_id)
+    if not record or record.get("added_by") != query.from_user.id:
+        return await query.answer("Not found.", show_alert=True)
+
+    ids = id_range(record["msg_id"], record.get("end_msg_id") or record["msg_id"])
+    await query.answer(f"Sending {len(ids)} file(s)…")
+
+    try:
+        messages = await get_messages(client, ids)
+    except Exception:
+        await client.send_message(
+            query.from_user.id,
+            "✗ <b>Something Went Wrong</b>\n\n"
+            "<i>Couldn't fetch the file(s) — they may already have been deleted from the DB channel.</i>"
+        )
+        return
+
+    # Restricted-batch links are meant to be non-forwardable; keep that
+    # guarantee when resending too. Everything else follows the global
+    # PROTECT_CONTENT setting.
+    protect = True if record.get("kind") == "rbatch" else PROTECT_CONTENT
+
+    sent_any = False
+    for msg in messages:
+        try:
+            await msg.copy(chat_id=query.from_user.id, protect_content=protect)
+            sent_any = True
+        except FloodWait as e:
+            await asyncio.sleep(e.value)
+            try:
+                await msg.copy(chat_id=query.from_user.id, protect_content=protect)
+                sent_any = True
+            except Exception:
+                pass
+        except Exception:
+            pass
+
+    if not sent_any:
+        await client.send_message(
+            query.from_user.id,
+            "✗ <b>Something Went Wrong</b>\n\n<i>None of the file(s) could be sent.</i>"
+        )
+
+
+@Bot.on_callback_query(filters.regex(r"^flrevoke_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+async def files_revoke_confirm(client: Client, query: CallbackQuery):
+    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    record = await get_file_record(file_db_id)
+    if not record or record.get("added_by") != query.from_user.id:
+        return await query.answer("Not found.", show_alert=True)
+
+    text = (
+        "⚠️ <b>Confirm Revoke</b>\n\n"
+        f"<b>{kind_label(record.get('kind'))}{esc(record.get('file_name') or 'File')}</b>\n\n"
+        "<i>This permanently deletes the underlying file(s) from the DB channel — "
+        "the link will stop working for everyone. This cannot be undone.</i>"
+    )
+    keyboard = InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton("✓ Yes, Revoke", callback_data=f"flrevyes_{file_db_id}_{page}"),
+                InlineKeyboardButton("✗ Cancel", callback_data=f"flopen_{file_db_id}_{page}"),
+            ]
+        ]
+    )
+    await query.message.edit_text(text, reply_markup=keyboard, disable_web_page_preview=True)
+    await query.answer()
+
+
+@Bot.on_callback_query(filters.regex(r"^flrevyes_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+async def files_revoke(client: Client, query: CallbackQuery):
+    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    record = await get_file_record(file_db_id)
+    if not record or record.get("added_by") != query.from_user.id:
+        return await query.answer("Not found.", show_alert=True)
+
+    ids = id_range(record["msg_id"], record.get("end_msg_id") or record["msg_id"])
+
+    deleted_ok = True
+    for i in range(0, len(ids), 100):  # Telegram allows up to 100 ids per delete_messages call
+        chunk = ids[i:i + 100]
+        try:
+            await client.delete_messages(chat_id=client.db_channel.id, message_ids=chunk)
+        except FloodWait as e:
+            await asyncio.sleep(e.value)
+            try:
+                await client.delete_messages(chat_id=client.db_channel.id, message_ids=chunk)
+            except Exception:
+                deleted_ok = False
+        except Exception:
+            deleted_ok = False
+
+    await delete_file_record(file_db_id)
+
+    await query.answer(
+        "Revoked — file deleted and link disabled." if deleted_ok
+        else "Removed from your list, but some parts may already have been deleted from the channel.",
+        show_alert=True,
+    )
+    text, markup = await build_files_view(query.from_user.id, page)
+    await query.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
 
 
 @Bot.on_callback_query(filters.regex(r"^fldel_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
