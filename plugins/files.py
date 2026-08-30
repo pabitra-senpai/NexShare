@@ -189,9 +189,9 @@ async def files_revoke_confirm(client: Client, query: CallbackQuery):
 
     text = (
         "⚠️ <b>Confirm Revoke</b>\n\n"
-        f"<b>{kind_label(record.get('kind'))}{esc(record.get('file_name') or 'File')}</b>\n\n"
-        "<i>This permanently deletes the underlying file(s) from the DB channel — "
-        "the link will stop working for everyone. This cannot be undone.</i>"
+        f"{kind_label(record.get('kind'))}<code>{esc(record.get('file_name') or 'File')}</code>\n\n"
+        "<blockquote>This permanently deletes the underlying file(s) from the DB channel — "
+        "the link will stop working for everyone. This cannot be undone.</blockquote>"
     )
     keyboard = InlineKeyboardMarkup(
         [
@@ -242,4 +242,3 @@ async def files_revoke(client: Client, query: CallbackQuery):
 @Bot.on_callback_query(filters.regex(r"^noop$"))
 async def noop_cb(client: Client, query: CallbackQuery):
     await query.answer()
-    

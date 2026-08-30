@@ -40,9 +40,10 @@ async def channel_post(client: Client, message: Message):
     reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
 
     await reply_text.edit(
-        "✓ <b>File Indexed Successfully</b>\n\n"
+        "✓ <b>File Indexed</b>\n\n"
         f"📄 <b>File:</b> <code>{esc(file_name)}</code>\n"
-        f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
+        f"🔗 <b>Share Link:</b>\n<code>{link}</code>\n\n"
+        "<blockquote>Anyone with this link can retrieve the file.</blockquote>",
         reply_markup=reply_markup,
         disable_web_page_preview=True
     )

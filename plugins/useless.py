@@ -37,7 +37,7 @@ async def show_uptime(bot: Bot, message: Message):
 async def auto_reply(_, message: Message):
     if USER_REPLY_TEXT:
         reply_text = (
-            f"👤 <b>Hello, {esc(message.from_user.first_name)}!</b>\n\n"
+            f"👤 Hi {esc(message.from_user.first_name)},\n\n"
             f"{USER_REPLY_TEXT}"
         )
         await message.reply_text(reply_text)

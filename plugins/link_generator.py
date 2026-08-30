@@ -72,7 +72,8 @@ async def batch(client: Client, message: Message):
     )
     await second_message.reply_text(
         "✓ <b>Batch Link Generated</b>\n\n"
-        f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
+        f"🔗 <b>Share Link:</b>\n<code>{link}</code>\n\n"
+        "<blockquote>Anyone with this link can retrieve every post in the batch.</blockquote>",
         quote=True,
         reply_markup=reply_markup
     )
@@ -141,7 +142,8 @@ async def rbatch(client: Client, message: Message):
     )
     await second_message.reply_text(
         "✓ <b>Restricted Batch Link Generated</b>\n\n"
-        f"🔗 <b>Restricted Link:</b>\n<code>{link}</code>",
+        f"🔗 <b>Restricted Link:</b>\n<code>{link}</code>\n\n"
+        "<blockquote>Files delivered from this link are protected from forwarding or saving.</blockquote>",
         quote=True,
         reply_markup=reply_markup
     )
@@ -182,8 +184,9 @@ async def link_generator(client: Client, message: Message):
         [[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]]
     )
     await channel_message.reply_text(
-        "✓ <b>Link Generated Successfully</b>\n\n"
-        f"🔗 <b>Share Link:</b>\n<code>{link}</code>",
+        "✓ <b>Link Generated</b>\n\n"
+        f"🔗 <b>Share Link:</b>\n<code>{link}</code>\n\n"
+        "<blockquote>Anyone with this link can retrieve the file.</blockquote>",
         quote=True,
         reply_markup=reply_markup
     )
