@@ -11,6 +11,23 @@ from database.database import add_user, del_user, full_userbase, present_user
 
 file_auto_delete = humanize.naturaldelta(FILE_AUTO_DELETE)
 
+# asyncio only keeps a WEAK reference to tasks created via
+# asyncio.create_task(). If nothing else holds a strong reference, the
+# event loop's garbage collector can silently cancel a task before it
+# finishes — which is exactly what was happening to delete_files():
+# the "Temporary Delivery" message would show up, but the 5-minute
+# auto-delete task could vanish before ever running. Keeping tasks in
+# this set (and dropping them only once they're actually done) keeps
+# them alive for their full lifetime.
+_background_tasks: set[asyncio.Task] = set()
+
+
+def schedule_delete_files(messages, client, k):
+    task = asyncio.create_task(delete_files(messages, client, k))
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
+    return task
+
 @Bot.on_message(filters.command('start') & filters.private & subscribed)
 async def start_command(client: Client, message: Message):
     id = message.from_user.id
@@ -104,7 +121,7 @@ async def start_command(client: Client, message: Message):
                 )
             )
 
-            asyncio.create_task(delete_files(sent_msgs, client, k))
+            schedule_delete_files(sent_msgs, client, k)
             return
 
         elif len(argument) == 3:
@@ -181,7 +198,7 @@ async def start_command(client: Client, message: Message):
                 "<blockquote>⚠️ Save this file to your <b>Saved Messages</b> or download it quickly before it disappears!</blockquote>"
             )
         )
-        asyncio.create_task(delete_files(sent_msgs, client, k))
+        schedule_delete_files(sent_msgs, client, k)
         return
     else:
         reply_markup = InlineKeyboardMarkup(
@@ -317,4 +334,5 @@ async def delete_files(messages, client, k):
     await k.edit_text(
         "✓ <b>Files Deleted</b>\n\n"
         "Your files have been automatically removed for security. 🔐"
-    )
+               )
+    
