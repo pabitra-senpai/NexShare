@@ -1,7 +1,6 @@
 pyrofork
 python-dotenv
 TgCrypto
-pyromod
 pymongo
 dnspython
 aiohttp
