@@ -122,10 +122,9 @@ async def files_open(client: Client, query: CallbackQuery):
     keyboard = InlineKeyboardMarkup(
         [
             [InlineKeyboardButton("🖇️ Share URL", url=f"https://telegram.me/share/url?url={record['link']}")],
-            [InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}_{page}")],
             [
+                InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}_{page}"),
                 InlineKeyboardButton("🗑 Revoke", callback_data=f"flrevoke_{file_db_id}_{page}"),
-                InlineKeyboardButton("📋 Forget Only", callback_data=f"fldel_{file_db_id}_{page}"),
             ],
             [InlineKeyboardButton("⬅️ Back", callback_data=f"flpage_{page}")],
         ]
@@ -240,19 +239,7 @@ async def files_revoke(client: Client, query: CallbackQuery):
     await query.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
 
 
-@Bot.on_callback_query(filters.regex(r"^fldel_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
-async def files_delete(client: Client, query: CallbackQuery):
-    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
-    record = await get_file_record(file_db_id)
-    if not record or record.get("added_by") != query.from_user.id:
-        return await query.answer("Not found.", show_alert=True)
-
-    await delete_file_record(file_db_id)
-    await query.answer("Removed from your list. (The link itself still works — this only forgets it.)", show_alert=True)
-    text, markup = await build_files_view(query.from_user.id, page)
-    await query.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
-
-
 @Bot.on_callback_query(filters.regex(r"^noop$"))
 async def noop_cb(client: Client, query: CallbackQuery):
     await query.answer()
+    
