@@ -106,6 +106,13 @@ async def start_command(client: Client, message: Message):
                 except:
                     pass
 
+            if not sent_msgs:
+                await message.reply_text(
+                    "✗ <b>File Unavailable</b>\n\n"
+                    "<blockquote>This link has been revoked or the file no longer exists.</blockquote>"
+                )
+                return
+
             try:
                 await client.send_sticker(chat_id=message.from_user.id,
                                           sticker="CAACAgUAAxkBAAEENo9qFzv_rO_ci4MhqJzZeURmBj3dqwACTRgAAugZAVQvdOuH1naTEDsE")
@@ -183,6 +190,13 @@ async def start_command(client: Client, message: Message):
                 sent_msgs.append(sent_msg)
             except:
                 pass
+
+        if not sent_msgs:
+            await message.reply_text(
+                "✗ <b>File Unavailable</b>\n\n"
+                "<blockquote>This link has been revoked or the file no longer exists.</blockquote>"
+            )
+            return
 
         try:
             await client.send_sticker(chat_id=message.from_user.id,
@@ -334,5 +348,5 @@ async def delete_files(messages, client, k):
     await k.edit_text(
         "✓ <b>Files Deleted</b>\n\n"
         "Your files have been automatically removed for security. 🔐"
-               )
+    )
     
