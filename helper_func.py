@@ -61,14 +61,18 @@ async def get_messages(client, message_ids):
             )
         except FloodWait as e:
             await asyncio.sleep(e.value)
-            msgs = await client.get_messages(
-                chat_id=client.db_channel.id,
-                message_ids=temb_ids
-            )
-        except:
-            pass
+            try:
+                msgs = await client.get_messages(
+                    chat_id=client.db_channel.id,
+                    message_ids=temb_ids
+                )
+            except Exception:
+                msgs = []
+        except Exception:
+            msgs = []
         total_messages += len(temb_ids)
-        messages.extend(msgs)
+        if msgs:
+            messages.extend(msgs)
     return messages
 
 async def get_message_id(client, message):
