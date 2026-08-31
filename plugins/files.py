@@ -12,6 +12,12 @@ from database.database import get_user_files, get_file_record, delete_file_recor
 PER_PAGE = 10
 BUTTONS_PER_ROW = 4
 
+KIND_NOTES = {
+    "batch": "Anyone with this link can retrieve every post in the batch.",
+    "rbatch": "Files delivered from this link are protected from forwarding or saving.",
+}
+DEFAULT_NOTE = "Anyone with this link can retrieve the file."
+
 
 def truncate(name: str, max_len: int = 28) -> str:
     name = name or "Unknown"
@@ -36,6 +42,39 @@ def id_range(start: int, end: int):
     if start < end:
         return list(range(start, end + 1))
     return list(range(start, end - 1, -1))
+
+
+def build_file_card(record: dict, file_db_id, heading: str = "File Details"):
+    """
+    Renders the file-detail message + 4-button keyboard (Get File,
+    Share, Revoke, Close). Shared by channel_post.py's post-upload
+    confirmation and by /files' number buttons, so both surfaces look
+    and behave identically.
+    """
+    size_line = (
+        f"\n📦 <b>Size:</b> <code>{humanbytes(record.get('file_size'))}</code>"
+        if record.get("file_size") else ""
+    )
+    note = KIND_NOTES.get(record.get("kind"), DEFAULT_NOTE)
+    text = (
+        f"✓ <b>{kind_label(record.get('kind'))}{heading}</b>\n\n"
+        f"📄 <b>File:</b> <code>{esc(record.get('file_name') or 'File')}</code>{size_line}\n"
+        f"🔗 <b>Share Link:</b>\n<code>{record['link']}</code>\n\n"
+        f"<blockquote>{note}</blockquote>"
+    )
+    keyboard = InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}"),
+                InlineKeyboardButton("🖇️ Share", url=f"https://telegram.me/share/url?url={record['link']}"),
+            ],
+            [
+                InlineKeyboardButton("🗑 Revoke", callback_data=f"flrevoke_{file_db_id}"),
+                InlineKeyboardButton("❌ Close", callback_data="close"),
+            ],
+        ]
+    )
+    return text, keyboard
 
 
 async def build_files_view(user_id: int, page: int):
@@ -70,7 +109,7 @@ async def build_files_view(user_id: int, page: int):
         for idx, f in enumerate(files, start=1):
             size_txt = f" ({humanbytes(f.get('file_size'))})" if f.get("file_size") else ""
             lines.append(f"{idx}. {kind_label(f.get('kind'))}{esc(truncate(f.get('file_name')))}{esc(size_txt)}")
-            row.append(InlineKeyboardButton(str(idx), callback_data=f"flopen_{f['_id']}_{page}"))
+            row.append(InlineKeyboardButton(str(idx), callback_data=f"flopen_{f['_id']}"))
             if len(row) == BUTTONS_PER_ROW:
                 keyboard.append(row)
                 row = []
@@ -108,34 +147,21 @@ async def files_paginate(client: Client, query: CallbackQuery):
     await query.answer()
 
 
-@Bot.on_callback_query(filters.regex(r"^flopen_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+@Bot.on_callback_query(filters.regex(r"^flopen_([a-fA-F0-9]+)$") & filters.user(ADMINS))
 async def files_open(client: Client, query: CallbackQuery):
-    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    file_db_id = query.matches[0].group(1)
     record = await get_file_record(file_db_id)
     if not record or record.get("added_by") != query.from_user.id:
         return await query.answer("Not found.", show_alert=True)
 
-    text = (
-        f"🔗 <b>{kind_label(record.get('kind'))}{esc(record.get('file_name') or 'File')}</b>\n\n"
-        f"<code>{record['link']}</code>"
-    )
-    keyboard = InlineKeyboardMarkup(
-        [
-            [InlineKeyboardButton("🖇️ Share URL", url=f"https://telegram.me/share/url?url={record['link']}")],
-            [
-                InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}_{page}"),
-                InlineKeyboardButton("🗑 Revoke", callback_data=f"flrevoke_{file_db_id}_{page}"),
-            ],
-            [InlineKeyboardButton("⬅️ Back", callback_data=f"flpage_{page}")],
-        ]
-    )
+    text, keyboard = build_file_card(record, file_db_id, heading="File Details")
     await query.message.edit_text(text, reply_markup=keyboard, disable_web_page_preview=True)
     await query.answer()
 
 
-@Bot.on_callback_query(filters.regex(r"^flget_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+@Bot.on_callback_query(filters.regex(r"^flget_([a-fA-F0-9]+)$") & filters.user(ADMINS))
 async def files_get(client: Client, query: CallbackQuery):
-    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    file_db_id = query.matches[0].group(1)
     record = await get_file_record(file_db_id)
     if not record or record.get("added_by") != query.from_user.id:
         return await query.answer("Not found.", show_alert=True)
@@ -180,9 +206,9 @@ async def files_get(client: Client, query: CallbackQuery):
         )
 
 
-@Bot.on_callback_query(filters.regex(r"^flrevoke_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+@Bot.on_callback_query(filters.regex(r"^flrevoke_([a-fA-F0-9]+)$") & filters.user(ADMINS))
 async def files_revoke_confirm(client: Client, query: CallbackQuery):
-    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    file_db_id = query.matches[0].group(1)
     record = await get_file_record(file_db_id)
     if not record or record.get("added_by") != query.from_user.id:
         return await query.answer("Not found.", show_alert=True)
@@ -196,8 +222,8 @@ async def files_revoke_confirm(client: Client, query: CallbackQuery):
     keyboard = InlineKeyboardMarkup(
         [
             [
-                InlineKeyboardButton("✓ Yes, Revoke", callback_data=f"flrevyes_{file_db_id}_{page}"),
-                InlineKeyboardButton("✗ Cancel", callback_data=f"flopen_{file_db_id}_{page}"),
+                InlineKeyboardButton("✓ Yes, Revoke", callback_data=f"flrevyes_{file_db_id}"),
+                InlineKeyboardButton("✗ Cancel", callback_data=f"flopen_{file_db_id}"),
             ]
         ]
     )
@@ -205,9 +231,9 @@ async def files_revoke_confirm(client: Client, query: CallbackQuery):
     await query.answer()
 
 
-@Bot.on_callback_query(filters.regex(r"^flrevyes_([a-fA-F0-9]+)_(\d+)$") & filters.user(ADMINS))
+@Bot.on_callback_query(filters.regex(r"^flrevyes_([a-fA-F0-9]+)$") & filters.user(ADMINS))
 async def files_revoke(client: Client, query: CallbackQuery):
-    file_db_id, page = query.matches[0].group(1), int(query.matches[0].group(2))
+    file_db_id = query.matches[0].group(1)
     record = await get_file_record(file_db_id)
     if not record or record.get("added_by") != query.from_user.id:
         return await query.answer("Not found.", show_alert=True)
@@ -230,15 +256,22 @@ async def files_revoke(client: Client, query: CallbackQuery):
 
     await delete_file_record(file_db_id)
 
-    await query.answer(
-        "Revoked — file deleted and link disabled." if deleted_ok
-        else "Removed from your list, but some parts may already have been deleted from the channel.",
-        show_alert=True,
-    )
-    text, markup = await build_files_view(query.from_user.id, page)
-    await query.message.edit_text(text, reply_markup=markup, disable_web_page_preview=True)
+    close_kb = InlineKeyboardMarkup([[InlineKeyboardButton("❌ Close", callback_data="close")]])
+    if deleted_ok:
+        await query.message.edit_text(
+            "✓ <b>Revoked</b>\n\n<blockquote>The file has been deleted and the link no longer works.</blockquote>",
+            reply_markup=close_kb,
+        )
+    else:
+        await query.message.edit_text(
+            "⚠️ <b>Removed From Index</b>\n\n"
+            "<blockquote>Some parts may already have been deleted from the channel.</blockquote>",
+            reply_markup=close_kb,
+        )
+    await query.answer()
 
 
 @Bot.on_callback_query(filters.regex(r"^noop$"))
 async def noop_cb(client: Client, query: CallbackQuery):
     await query.answer()
+    
