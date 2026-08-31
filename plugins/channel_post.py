@@ -6,6 +6,7 @@ from bot import Bot
 from config import ADMINS, CHANNEL_ID, DISABLE_CHANNEL_BUTTON
 from helper_func import encode, get_file_details, esc
 from database.database import add_file
+from plugins.files import build_file_card
 
 @Bot.on_message(filters.private & filters.user(ADMINS) & ~filters.command(['start','users','broadcast','batch','genlink','uptime','cancel','rbatch','restart','clean','id','files','file','setcmd']))
 async def channel_post(client: Client, message: Message):
@@ -32,24 +33,33 @@ async def channel_post(client: Client, message: Message):
     link = f"https://t.me/{client.username}?start={base64_string}"
 
     file_name, file_size, _ = get_file_details(message)
+    file_db_id = None
     try:
-        await add_file(message.from_user.id, post_message.id, file_name, file_size, link, kind="single")
+        file_db_id = await add_file(message.from_user.id, post_message.id, file_name, file_size, link, kind="single")
     except Exception as e:
         print(f"Failed to index file record: {e}")
 
-    reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
+    if file_db_id is not None:
+        record = {"kind": "single", "file_name": file_name, "file_size": file_size, "link": link}
+        text, reply_markup = build_file_card(record, file_db_id, heading="File Indexed")
+    else:
+        # Indexing failed, so there's no DB record to attach Get File /
+        # Revoke to — fall back to a plain share-link message.
+        text = (
+            "✓ <b>File Indexed</b>\n\n"
+            f"📄 <b>File:</b> <code>{esc(file_name)}</code>\n"
+            f"🔗 <b>Share Link:</b>\n<code>{link}</code>\n\n"
+            "<blockquote>Anyone with this link can retrieve the file.</blockquote>"
+        )
+        reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
 
-    await reply_text.edit(
-        "✓ <b>File Indexed</b>\n\n"
-        f"📄 <b>File:</b> <code>{esc(file_name)}</code>\n"
-        f"🔗 <b>Share Link:</b>\n<code>{link}</code>\n\n"
-        "<blockquote>Anyone with this link can retrieve the file.</blockquote>",
-        reply_markup=reply_markup,
-        disable_web_page_preview=True
-    )
+    await reply_text.edit(text, reply_markup=reply_markup, disable_web_page_preview=True)
 
     if not DISABLE_CHANNEL_BUTTON:
-        await post_message.edit_reply_markup(reply_markup)
+        # The DB channel copy keeps a plain Share-URL button only — Get
+        # File / Revoke stay out of the storage channel itself.
+        channel_markup = InlineKeyboardMarkup([[InlineKeyboardButton("🖇️ Share URL", url=f'https://telegram.me/share/url?url={link}')]])
+        await post_message.edit_reply_markup(channel_markup)
 
 
 @Bot.on_message(filters.channel & filters.incoming & filters.chat(CHANNEL_ID))
@@ -67,4 +77,4 @@ async def new_post(client: Client, message: Message):
     except Exception as e:
         print(e)
         pass
-
+        
