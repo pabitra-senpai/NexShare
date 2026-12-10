@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="NexShare logo">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="62%">
+      <stop offset="0%" stop-color="#141a3a"/>
+      <stop offset="55%" stop-color="#080d24"/>
+      <stop offset="100%" stop-color="#02040d"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f2f0ff"/>
+      <stop offset="100%" stop-color="#c9c8ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b26bff"/>
+      <stop offset="100%" stop-color="#7a3cff"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c040ff"/>
+      <stop offset="45%" stop-color="#7b4dff"/>
+      <stop offset="100%" stop-color="#27b6ff"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d24bff"/>
+      <stop offset="100%" stop-color="#6b4dff"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#8fd6ff"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#d8d5ff"/>
+      <stop offset="58%" stop-color="#b44dff"/>
+      <stop offset="78%" stop-color="#8a6bff"/>
+      <stop offset="100%" stop-color="#2fb9ff"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b4666" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#aab4d4"/>
+      <stop offset="100%" stop-color="#3b4666" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="512" cy="512" r="505" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="500" fill="none" stroke="#8f9bc9" stroke-opacity=".16" stroke-width="2"/>
+
+  <!-- speed streaks -->
+  <g fill="url(#streak)">
+    <rect x="188" y="322" width="205" height="34" rx="17" opacity=".95"/>
+    <rect x="150" y="385" width="225" height="34" rx="17" opacity=".9"/>
+    <rect x="205" y="448" width="115" height="30" rx="15" opacity=".85"/>
+  </g>
+
+  <!-- orbital ring -->
+  <path d="M 250 610 C 205 455 320 300 545 296 C 720 293 812 370 826 470"
+        fill="none" stroke="url(#orbit)" stroke-width="24" stroke-linecap="round" opacity=".95"/>
+
+  <!-- document -->
+  <path d="M 360 205 H 610 L 722 317 V 617 Q 722 642 697 642 H 385 Q 360 642 360 617 Z"
+        fill="url(#paper)"/>
+  <path d="M 610 205 V 317 H 722 Z" fill="url(#fold)"/>
+
+  <!-- share nodes -->
+  <g stroke="#12183a" stroke-width="15" stroke-linecap="round">
+    <path d="M 518 424 L 442 520"/>
+    <path d="M 518 424 L 604 538"/>
+  </g>
+  <g fill="#12183a">
+    <circle cx="518" cy="424" r="43"/>
+    <circle cx="442" cy="520" r="37"/>
+    <circle cx="604" cy="538" r="37"/>
+  </g>
+
+  <!-- telegram plane upper right -->
+  <g transform="translate(742 232) rotate(18)">
+    <path d="M 0 78 L 150 8 L 112 130 L 74 98 L 56 116 Z" fill="url(#plane)"/>
+    <path d="M 0 78 L 112 130 L 74 98 Z" fill="#5aa9e6" opacity=".75"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="512" y="800" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="126" font-weight="700" letter-spacing="-4" fill="url(#word)">NexShare</text>
+
+  <!-- small plane between rules -->
+  <rect x="268" y="858" width="210" height="4" rx="2" fill="url(#rule)"/>
+  <rect x="546" y="858" width="210" height="4" rx="2" fill="url(#rule)"/>
+  <g transform="translate(496 842) scale(.26)">
+    <path d="M 0 78 L 150 8 L 112 130 L 74 98 L 56 116 Z" fill="#dce6ff"/>
+    <path d="M 0 78 L 112 130 L 74 98 Z" fill="#8aa3cf" opacity=".8"/>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" alt="NexShare logo" width="220">
+
 # NexShare
 
 **A self-hosted Telegram file-storage and share-link bot.**
@@ -99,6 +101,8 @@ NexShare/
 │   └── allcmd.py             # /allcmd — publish every command (owner)
 ├── utils.py                  # Pure helpers (easy to unit test)
 ├── commands.py               # Command discovery + BotCommand builder
+├── assets/
+│   └── logo.svg              # NexShare logo shown above
 ├── .env.example              # Configuration template
 ├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
