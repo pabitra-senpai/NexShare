@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">NexShare - Share files, not your channel</title>
+  <desc id="d">NexShare is a self-hosted Telegram bot that turns files in a private channel into secure, revocable share links.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060A16"/>
+      <stop offset="0.55" stop-color="#0A1226"/>
+      <stop offset="1" stop-color="#130F33"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2AABEE"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="headline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5CC8FF"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101A33"/>
+      <stop offset="1" stop-color="#0B1224"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3658"/>
+      <stop offset="1" stop-color="#0E1530"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2AABEE" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2AABEE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="190%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- ============ BACKGROUND ============ -->
+  <rect width="1600" height="800" fill="url(#bg)"/>
+  <rect width="1600" height="800" fill="url(#grid)"/>
+  <circle cx="1330" cy="340" r="520" fill="url(#glowViolet)"/>
+  <circle cx="1000" cy="640" r="360" fill="url(#glowBlue)"/>
+  <circle cx="120" cy="60" r="320" fill="url(#glowBlue)" opacity="0.5"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.06">
+    <circle cx="1330" cy="340" r="250"/>
+    <circle cx="1330" cy="340" r="340"/>
+    <circle cx="1330" cy="340" r="430"/>
+  </g>
+
+  <!-- ============ TOP BAR: WORDMARK ============ -->
+  <g transform="translate(100 78)">
+    <rect width="48" height="48" rx="14" fill="url(#brand)"/>
+    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
+      <line x1="15" y1="24" x2="33" y2="14.5"/>
+      <line x1="15" y1="24" x2="33" y2="33.5"/>
+    </g>
+    <circle cx="15" cy="24" r="5.2" fill="#FFFFFF"/>
+    <circle cx="33" cy="14.5" r="5.2" fill="#FFFFFF"/>
+    <circle cx="33" cy="33.5" r="5.2" fill="#FFFFFF"/>
+    <text x="64" y="33" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="-0.5" fill="#FFFFFF">NexShare</text>
+  </g>
+  <g transform="translate(330 84)">
+    <rect width="190" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <circle cx="20" cy="18" r="4.5" fill="#34D399"/>
+    <text x="34" y="23.5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="0.6" fill="#CBD5E1">OPEN SOURCE · MIT</text>
+  </g>
+
+  <!-- ============ HEADLINE ============ -->
+  <text x="100" y="282" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-2.5" fill="#FFFFFF">Share files,</text>
+  <text x="100" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-2.5" fill="url(#headline)">not your channel.</text>
+
+  <text x="102" y="440" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#94A3B8">A self-hosted Telegram bot that turns files in a private</text>
+  <text x="102" y="478" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#94A3B8">channel into secure, revocable share links.</text>
+
+  <!-- ============ CTA BUTTONS ============ -->
+  <g transform="translate(100 520)" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <g filter="url(#softShadow)">
+      <rect width="262" height="58" rx="29" fill="url(#brand)"/>
+    </g>
+    <text x="34" y="37" font-size="19" font-weight="700" fill="#FFFFFF">Deploy in minutes</text>
+    <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="222" y1="29" x2="238" y2="29"/>
+      <polyline points="232,22 239,29 232,36"/>
+    </g>
+    <rect x="282" width="226" height="58" rx="29" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+    <g transform="translate(312 17)" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="11"/>
+      <path d="M9 22v-3.5c-3.5 1-4.2-1.7-4.2-1.7-.7-1.6-1.6-2-1.6-2 -1.3-.9.1-.9.1-.9 1.4.1 2.1 1.5 2.1 1.5 1.2 2.1 3.2 1.5 4 1.1.1-.9.5-1.5.9-1.8-2.8-.3-5.7-1.4-5.7-6.200 0-1.400.5-2.500 1.300-3.400-.1-.3-.6-1.600.1-3.300 0 0 1.100-.3 3.500 1.300a12 12 0 0 1 6.200 0c2.400-1.600 3.500-1.300 3.500-1.300.7 1.700.2 3 .1 3.300.8.900 1.300 2 1.300 3.400 0 4.800-2.900 5.900-5.700 6.200.5.400.9 1.200.9 2.400V22"/>
+    </g>
+    <text x="352" y="37" font-size="19" font-weight="600" fill="#E2E8F0">View on GitHub</text>
+  </g>
+
+  <!-- ============ FEATURE STRIP ============ -->
+  <line x1="100" y1="644" x2="1500" y2="644" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- 1 Private -->
+    <g transform="translate(100 676)">
+      <rect width="48" height="48" rx="14" fill="#2AABEE" fill-opacity="0.14" stroke="#2AABEE" stroke-opacity="0.4"/>
+      <rect x="15" y="22" width="18" height="14" rx="4" fill="none" stroke="#5CC8FF" stroke-width="2.4"/>
+      <path d="M18.500 22v-4a5.500 5.500 0 0 1 11 0v4" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="66" y="21" font-size="20" font-weight="700" fill="#F1F5F9">Private by design</text>
+      <text x="66" y="44" font-size="15" fill="#8794AB">Storage channel never shows in a link</text>
+    </g>
+    <!-- 2 Revocable -->
+    <g transform="translate(470 676)">
+      <rect width="48" height="48" rx="14" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-opacity="0.45"/>
+      <circle cx="24" cy="24" r="10" fill="none" stroke="#A78BFA" stroke-width="2.4"/>
+      <line x1="17" y1="31" x2="31" y2="17" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="66" y="21" font-size="20" font-weight="700" fill="#F1F5F9">Revocable links</text>
+      <text x="66" y="44" font-size="15" fill="#8794AB">Revoke a link and delete its file</text>
+    </g>
+    <!-- 3 Temporary -->
+    <g transform="translate(840 676)">
+      <rect width="48" height="48" rx="14" fill="#34D399" fill-opacity="0.13" stroke="#34D399" stroke-opacity="0.4"/>
+      <circle cx="24" cy="24" r="10" fill="none" stroke="#6EE7B7" stroke-width="2.4"/>
+      <polyline points="24,17.500 24,24 29,27" fill="none" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="66" y="21" font-size="20" font-weight="700" fill="#F1F5F9">Temporary delivery</text>
+      <text x="66" y="44" font-size="15" fill="#8794AB">Files auto-delete after a set delay</text>
+    </g>
+    <!-- 4 Batch -->
+    <g transform="translate(1210 676)">
+      <rect width="48" height="48" rx="14" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.4"/>
+      <path d="M24 14l11 6-11 6-11-6z" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M13 26l11 6 11-6" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 31.500l11 6 11-6" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+      <text x="66" y="21" font-size="20" font-weight="700" fill="#F1F5F9">Batch &amp; protected</text>
+      <text x="66" y="44" font-size="15" fill="#8794AB">Up to 1,000 posts in a single link</text>
+    </g>
+  </g>
+
+  <!-- ============ PHONE MOCKUP ============ -->
+  <g transform="translate(1170 62)">
+    <g filter="url(#shadow)">
+      <rect width="330" height="560" rx="46" fill="url(#bezel)"/>
+    </g>
+    <rect x="1.500" y="1.500" width="327" height="557" rx="44.500" fill="none" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="10" y="10" width="310" height="540" rx="37" fill="url(#screen)"/>
+    <rect x="125" y="20" width="80" height="22" rx="11" fill="#05080F"/>
+
+    <!-- chat header -->
+    <path d="M10 47a37 37 0 0 1 37-37h236a37 37 0 0 1 37 37v0H10z" fill="none"/>
+    <rect x="10" y="52" width="310" height="62" fill="#16213F"/>
+    <circle cx="48" cy="83" r="19" fill="url(#brand)"/>
+    <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+      <line x1="41.500" y1="83" x2="55" y2="75.500"/>
+      <line x1="41.500" y1="83" x2="55" y2="90.500"/>
+    </g>
+    <circle cx="41.500" cy="83" r="4.200" fill="#FFFFFF"/>
+    <circle cx="55" cy="75.500" r="4.200" fill="#FFFFFF"/>
+    <circle cx="55" cy="90.500" r="4.200" fill="#FFFFFF"/>
+    <text x="78" y="80" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Nex Share</text>
+    <circle cx="80" cy="95" r="3.800" fill="#34D399"/>
+    <text x="90" y="99" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.500" fill="#94A3B8">bot · online</text>
+
+    <!-- user file bubble -->
+    <g transform="translate(78 138)">
+      <rect width="226" height="64" rx="16" fill="url(#brand)"/>
+      <rect x="14" y="13" width="32" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>
+      <rect x="20" y="25" width="20" height="3.500" rx="1.750" fill="#6D5BF5"/>
+      <rect x="20" y="32" width="20" height="3.500" rx="1.750" fill="#6D5BF5"/>
+      <rect x="20" y="39" width="12" height="3.500" rx="1.750" fill="#6D5BF5"/>
+      <text x="58" y="30" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">project-files.zip</text>
+      <text x="58" y="49" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.500" fill="#FFFFFF" fill-opacity="0.85">24.6 MB</text>
+    </g>
+
+    <!-- bot link bubble -->
+    <g transform="translate(26 222)">
+      <rect width="264" height="108" rx="16" fill="#1E293B"/>
+      <text x="16" y="29" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5EEAD4">File Indexed</text>
+      <text x="16" y="50" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">Share link</text>
+      <rect x="16" y="58" width="232" height="26" rx="7" fill="#0B1220"/>
+      <text x="26" y="75.500" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11.500" fill="#A5B4FC">t.me/NexShareBot?start=Z2V0…</text>
+      <rect x="16" y="92" width="0" height="0" fill="none"/>
+    </g>
+
+    <!-- bot delivery bubble -->
+    <g transform="translate(26 350)">
+      <rect width="264" height="112" rx="16" fill="#1E293B"/>
+      <circle cx="40" cy="38" r="20" fill="none" stroke="#334155" stroke-width="5.500"/>
+      <circle cx="40" cy="38" r="20" fill="none" stroke="url(#brand)" stroke-width="5.500" stroke-linecap="round" stroke-dasharray="92 126" transform="rotate(-90 40 38)"/>
+      <g stroke="#E2E8F0" stroke-width="2.400" stroke-linecap="round">
+        <line x1="40" y1="38" x2="40" y2="27.500"/>
+        <line x1="40" y1="38" x2="47.500" y2="42.500"/>
+      </g>
+      <text x="74" y="34" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Temporary Delivery</text>
+      <text x="74" y="54" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">Expires in 5 minutes</text>
+      <rect x="16" y="80" width="232" height="8" rx="4" fill="#0B1220"/>
+      <rect x="16" y="80" width="160" height="8" rx="4" fill="url(#brand)"/>
+    </g>
+
+    <!-- input bar -->
+    <rect x="22" y="492" width="286" height="34" rx="17" fill="#16213F"/>
+    <text x="40" y="514" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.500" fill="#64748B">Send a file to get a link…</text>
+  </g>
+
+  <!-- ============ FLOATING CARDS ============ -->
+  <!-- Private storage -->
+  <g transform="translate(918 160)" filter="url(#softShadow)" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="270" height="84" rx="22" fill="#111B36" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <rect x="18" y="20" width="44" height="44" rx="13" fill="#2AABEE" fill-opacity="0.16"/>
+    <rect x="30" y="38" width="20" height="15" rx="4" fill="none" stroke="#5CC8FF" stroke-width="2.400"/>
+    <path d="M34 38v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#5CC8FF" stroke-width="2.400" stroke-linecap="round"/>
+    <text x="78" y="43" font-size="17" font-weight="700" fill="#F8FAFC">Private storage</text>
+    <text x="78" y="64" font-size="13" fill="#94A3B8">Channel is never exposed</text>
+  </g>
+
+  <!-- Batch -->
+  <g transform="translate(918 460)" filter="url(#softShadow)" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="262" height="84" rx="22" fill="#111B36" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <rect x="18" y="20" width="44" height="44" rx="13" fill="#F59E0B" fill-opacity="0.15"/>
+    <path d="M40 32l11 6-11 6-11-6z" fill="none" stroke="#FBBF24" stroke-width="2.200" stroke-linejoin="round"/>
+    <path d="M29 48l11 6 11-6" fill="none" stroke="#FBBF24" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="78" y="43" font-size="17" font-weight="700" fill="#F8FAFC">Batch links</text>
+    <text x="78" y="64" font-size="13" fill="#94A3B8">Many files, one link</text>
+  </g>
+
+  <!-- Revoked -->
+  <g transform="translate(890 310)" filter="url(#softShadow)" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="250" height="84" rx="22" fill="#111B36" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <rect x="18" y="20" width="44" height="44" rx="13" fill="#34D399" fill-opacity="0.15"/>
+    <polyline points="31,43 38,50 50,35" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="78" y="43" font-size="17" font-weight="700" fill="#F8FAFC">Link revoked</text>
+    <text x="78" y="64" font-size="13" fill="#94A3B8">File removed instantly</text>
+  </g>
+
+  <text x="1500" y="778" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#64748B">Powered by @pabitra_senpai</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNGE3MTdlMC01MzU2LTRlOWItOGJjOS0zOTI1MjAyNzViMzIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGJVxmAf6bbNbvT4AgQB2HwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkOTVhMzg5MS1iYTkzLTQ4ZjgtYWE4OS03MjgwMzhmMmQ1MDRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo1jhio+flBRE0RMuYA+1thwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghELnXrA9wfnWNgUHXbURFuS0AgiC3YzAC0Y9DCZgNeSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI4eFvy0mJ1Mvf+yhpt2b7YAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIK1xW0vpCGbS1jyITb1Cj4+/dvEzUZBs3eVRYQ5g+143ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT3gZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI0YTcxN2UwLTUzNTYtNGU5Yi04YmM5LTM5MjUyMDI3NWIzMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmVkZjE4ZGIwLWFlMGMtNGI3OC1hYWYwLTQyODM4ODYzN2IxMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCEQudesD3B+dY2BQddtREW5LQCCILdjMALRj0MJmA15KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdSjMr2YCImAEhFSxmMBdnjJsK3IqU5nQTs2mWQVMOMWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggs3Q4mXdhZak2JvsjE35SGjWDicsisbWZjELjasnkEvN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBZ5ltSE6J/kD4AywXLFfmEGghzlKWU0ZydzuvIQ7nL0cRk59k5uXj0I8uz4UumEKnXdJi0h0oet0OnwgPsC3KM=</c2pa:manifest></metadata></svg>
