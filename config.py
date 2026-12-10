@@ -1,7 +1,5 @@
 import os
 import logging
-from urllib.parse import quote_plus
-
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -71,22 +69,7 @@ API_HASH = _required("API_HASH")
 OWNER_ID = _int("OWNER_ID", required=True)
 
 # --- Database (required) --- #
-# Preferred: supply credentials separately and let us RFC-3986 encode them.
-# This avoids the common "InvalidURI: Username and password must be escaped"
-# error when a password contains @, !, *, #, / or similar characters.
-DB_USER = _raw("DB_USER")
-DB_PASSWORD = os.environ.get("DB_PASSWORD", "").strip()
-DB_HOST = _raw("DB_HOST")
-
-if DB_USER and DB_PASSWORD and DB_HOST:
-    DB_URL = (
-        f"mongodb+srv://{quote_plus(DB_USER)}:{quote_plus(DB_PASSWORD)}"
-        f"@{DB_HOST}/?retryWrites=true&w=majority"
-    )
-else:
-    # Legacy fallback: a fully formed, already-encoded connection string.
-    DB_URL = _required("DB_URL")
-
+DB_URL = _required("DB_URL")
 DB_NAME = _raw("DB_NAME", "file_sharebot") or "file_sharebot"
 
 # --- Channels (required unless noted) --- #
