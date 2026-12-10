@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="NexShare logo" width="220">
+<img src="assets/logo.png" alt="NexShare logo" width="220">
 
 # NexShare
 
@@ -102,7 +102,7 @@ NexShare/
 ├── utils.py                  # Pure helpers (easy to unit test)
 ├── commands.py               # Command discovery + BotCommand builder
 ├── assets/
-│   └── logo.svg              # NexShare logo shown above
+│   └── logo.png              # NexShare logo shown above
 ├── .env.example              # Configuration template
 ├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
