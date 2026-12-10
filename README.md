@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="NexShare logo" width="220">
+<img src="assets/banner.png" alt="NexShare - self-hosted Telegram file-storage and share-link bot" width="100%">
 
 # NexShare
 
@@ -102,7 +102,8 @@ NexShare/
 ├── utils.py                  # Pure helpers (easy to unit test)
 ├── commands.py               # Command discovery + BotCommand builder
 ├── assets/
-│   └── logo.png              # NexShare logo shown above
+│   ├── banner.png            # Banner shown at the top of this README
+│   └── banner.svg            # Editable SVG source of the banner
 ├── .env.example              # Configuration template
 ├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
