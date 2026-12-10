@@ -96,7 +96,10 @@ NexShare/
 │   ├── restart.py            # /restart — hot restart (owner)
 │   ├── user_id.py            # /id
 │   └── useless.py            # /uptime and unauthorized-user reply
+│   └── roadmap.py            # /roadmap — publish the roadmap to a channel
 ├── utils.py                  # Pure helpers (easy to unit test)
+├── roadmap.py                # ROADMAP.md parser + HTML renderer
+├── ROADMAP.md                # Single source of truth for the feature roadmap
 ├── .env.example              # Configuration template
 ├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
@@ -172,6 +175,7 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `CUSTOM_CAPTION` | No | built-in | Caption template applied to shared documents |
 | `POWERED_BY` | No | `@pabitra_senpai` | Branding line used in built-in messages |
 | `UPDATES_CHANNEL` | No | `Nex_Botz` | Username shown on the Updates button |
+| `ROADMAP_CHANNEL` | No | `UPDATES_CHANNEL` | Where `/roadmap` publishes (username or numeric ID) |
 | `DEVELOPER_NAME` | No | `@pabitra_senpai` | Name shown on the About page |
 | `DEVELOPER_URL` | No | developer profile | Link on the About page |
 | `HOSTING_PROVIDER` | No | `Self-hosted` | Hosting label on the About page |
@@ -206,6 +210,7 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `/rbatch` | Admins | Create a protected link for a descending range |
 | `/files` | Admins | Browse, reopen, share or revoke your generated links |
 | `/broadcast` | Admins | Reply to a message with this to send it to all users |
+| `/roadmap` | Admins | Render `ROADMAP.md` and publish/update it in the roadmap channel; `/roadmap here` previews it |
 | `/cancel` | Admins | Abort an active interactive task |
 | `/restart` | Owner | Hot-restart the bot process |
 | `/setcmd` | Owner | Publish the public command menu to Telegram |
@@ -239,6 +244,12 @@ The image runs as an unprivileged user and a `.dockerignore` keeps `.env`, sessi
 - Keep `.env` private — it is tracked by `.gitignore` and contains your bot token and database credentials.
 - `PROTECT_CONTENT=True` and restricted batch links prevent ordinary forwarding/saving, but they are not a substitute for access control: anyone with a link can open it. Revoke the link to cut off access.
 - Revoking a link **permanently deletes** the underlying message(s) from the storage channel and removes the index entry. This cannot be undone.
+
+## Roadmap
+
+[`ROADMAP.md`](ROADMAP.md) is the single source of truth for planned, in-progress and shipped features. Admins run `/roadmap` to render it into `ROADMAP_CHANNEL` (defaults to the updates channel). The bot remembers the published message ID in MongoDB, so later runs **edit the same pinned post** instead of creating duplicates. `/roadmap here` previews the formatted output without publishing.
+
+Keep the channel's pinned master post in sync by moving items between the `## ✅ Shipped`, `## 🚧 In Progress`, `## 📋 Planned`, `## 💡 Ideas` and `## ❌ Dropped` sections and re-running `/roadmap`.
 
 ## Testing
 

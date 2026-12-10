@@ -20,6 +20,7 @@ Copy `.env.example` to `.env` and fill in real values only if you want to run th
 - Run `pytest` and `python -m compileall -q ...` locally.
 - Never commit `.env`, session files (`*.session`), or generated media. CI runs Gitleaks over the full history on every push; if a secret is ever committed, revoke it first, then ask a maintainer to rewrite history.
 - Update `README.md` when you add or rename a configuration variable or command.
+- Move the corresponding item in `ROADMAP.md` when a feature changes status, then run `/roadmap` to refresh the channel post.
 - Do not change hardcoded branding in plugins — use the variables in `config.py` instead.
 
 ## Style
