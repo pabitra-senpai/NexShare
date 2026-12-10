@@ -156,8 +156,13 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `API_ID` | Yes | — | Telegram API ID |
 | `API_HASH` | Yes | — | Telegram API hash |
 | `OWNER_ID` | Yes | — | Your numeric Telegram user ID |
-| `DB_URL` | Yes | — | MongoDB connection string |
+| `DB_USER` | Yes* | — | MongoDB username (recommended — auto URL-encoded) |
+| `DB_PASSWORD` | Yes* | — | MongoDB password (any characters allowed; encoded automatically) |
+| `DB_HOST` | Yes* | — | Atlas hostname, e.g. `nexshare-cluster.xxxxx.mongodb.net` |
+| `DB_URL` | No | — | Alternative: a complete, already-encoded connection string |
 | `DB_NAME` | No | `file_sharebot` | MongoDB database name |
+
+\* Either supply `DB_USER` + `DB_PASSWORD` + `DB_HOST`, **or** a ready `DB_URL`. The three-variable form is safer because the bot handles escaping.
 | `LOG_CHANNEL` | Yes | — | Log channel ID; bot must be admin |
 | `CHANNEL_ID` | Yes | — | Private storage channel ID; bot must be admin |
 | `FORCE_SUB_CHANNEL` | No | `0` disables it | Channel users must join; admins bypass the check |
