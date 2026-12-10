@@ -96,10 +96,17 @@ NexShare/
 │   ├── restart.py            # /restart — hot restart (owner)
 │   ├── user_id.py            # /id
 │   └── useless.py            # /uptime and unauthorized-user reply
+├── utils.py                  # Pure helpers (easy to unit test)
 ├── .env.example              # Configuration template
+├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
 ├── Procfile
-├── requirements.txt
+├── requirements.txt          # Pinned dependency ranges
+├── requirements-dev.txt      # pytest
+├── tests/                    # Unit tests
+├── .github/workflows/ci.yml  # Syntax check + pytest
+├── CONTRIBUTING.md
+├── SECURITY.md
 └── LICENSE
 ```
 
@@ -233,9 +240,18 @@ The image runs as an unprivileged user and a `.dockerignore` keeps `.env`, sessi
 - `PROTECT_CONTENT=True` and restricted batch links prevent ordinary forwarding/saving, but they are not a substitute for access control: anyone with a link can open it. Revoke the link to cut off access.
 - Revoking a link **permanently deletes** the underlying message(s) from the storage channel and removes the index entry. This cannot be undone.
 
+## Testing
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Tests use dummy credentials from `tests/conftest.py`, so no real bot token or MongoDB instance is needed. GitHub Actions runs the same tests and a syntax check on every push and pull request to `main`.
+
 ## Contributing
 
-Issues and pull requests are welcome. Please keep changes focused, include a short description of the behavior you changed, and never commit secrets or generated files.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow; security issues should follow [SECURITY.md](SECURITY.md).
 
 ## License
 

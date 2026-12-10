@@ -147,7 +147,7 @@ def humanbytes(size):
     n = 0
     units = {0: "", 1: "K", 2: "M", 3: "G", 4: "T"}
     size = float(size)
-    while size > power and n < 4:
+    while size >= power and n < 4:
         size /= power
         n += 1
     return f"{round(size, 2)} {units[n]}B"

@@ -1,7 +1,7 @@
-pyrofork
-python-dotenv
-TgCrypto
-pymongo
-dnspython
-aiohttp
-humanize
+pyrofork>=2.3,<2.5
+python-dotenv>=1.0,<2
+TgCrypto>=1.2,<2
+pymongo>=4.6,<5
+dnspython>=2.4,<3
+aiohttp>=3.9,<4
+humanize>=4.9,<5

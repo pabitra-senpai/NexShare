@@ -8,6 +8,7 @@ from bot import Bot
 from config import ADMINS, PROTECT_CONTENT
 from helper_func import humanbytes, esc, get_messages
 from database.database import get_user_files, get_file_record, delete_file_record
+from utils import id_range, kind_label, truncate
 
 PER_PAGE = 10
 BUTTONS_PER_ROW = 4
@@ -17,31 +18,6 @@ KIND_NOTES = {
     "rbatch": "Files delivered from this link are protected from forwarding or saving.",
 }
 DEFAULT_NOTE = "Anyone with this link can retrieve the file."
-
-
-def truncate(name: str, max_len: int = 28) -> str:
-    name = name or "Unknown"
-    if len(name) <= max_len:
-        return name
-    return name[: max_len - 3].rstrip() + "..."
-
-
-def kind_label(kind: str) -> str:
-    return {"single": "", "batch": "📦 ", "rbatch": "🔐 "}.get(kind, "")
-
-
-def id_range(start: int, end: int):
-    """
-    Expands a (start, end) DB-channel message-id pair into the full
-    list of ids in between — same forward/backward logic used when a
-    batch link is redeemed in plugins/start.py, so single/batch/rbatch
-    records can all be resolved to real message ids the same way.
-    """
-    if start == end:
-        return [start]
-    if start < end:
-        return list(range(start, end + 1))
-    return list(range(start, end - 1, -1))
 
 
 def build_file_card(record: dict, file_db_id, heading: str = "File Details"):
