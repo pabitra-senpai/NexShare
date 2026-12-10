@@ -103,6 +103,7 @@ async def cb_handler(client: Bot, query: CallbackQuery):
             for cmd, desc in [
                 ("restart", "Hot-restart the bot"),
                 ("setcmd", "Publish Telegram's command menu"),
+                ("allcmd", "Publish every command at once"),
             ]:
                 lines.append(f"<code>/{cmd}</code> — {desc}")
         await _edit(query, "\n".join(lines), _nav_markup())

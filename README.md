@@ -96,7 +96,9 @@ NexShare/
 │   ├── restart.py            # /restart — hot restart (owner)
 │   ├── user_id.py            # /id
 │   └── useless.py            # /uptime and unauthorized-user reply
+│   └── allcmd.py             # /allcmd — publish every command (owner)
 ├── utils.py                  # Pure helpers (easy to unit test)
+├── commands.py               # Command discovery + BotCommand builder
 ├── .env.example              # Configuration template
 ├── .dockerignore             # Keeps secrets out of Docker images
 ├── Dockerfile
@@ -209,10 +211,11 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `/cancel` | Admins | Abort an active interactive task |
 | `/restart` | Owner | Hot-restart the bot process |
 | `/setcmd` | Owner | Publish the public command menu to Telegram |
+| `/allcmd` | Owner | Register **every** command the bot handles at once |
 
 The link generators are interactive: the bot asks you to forward the first/last post from the DB channel (with quotes) or paste its `t.me` link. Each prompt times out after 60 seconds; `/cancel` aborts early.
 
-Only the public commands are published by `/setcmd`; admin and owner commands still work when typed manually.
+`/setcmd` publishes only the four public commands. `/allcmd` scans the live handler registry and registers **all** commands — including admin and owner ones — in Telegram's `/` menu. Both still work when typed manually regardless of the menu.
 
 ## Deployment
 
