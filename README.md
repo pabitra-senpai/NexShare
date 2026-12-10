@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="NexShare - self-hosted Telegram file-storage and share-link bot" width="100%">
+<img src="assets/nexshare-banner.svg" alt="NexShare - self-hosted Telegram file-storage and share-link bot" width="100%">
 
 # NexShare
 
