@@ -96,9 +96,6 @@ for raw_admin in _raw("ADMINS").split():
 # --- Branding (all overridable via .env) --- #
 POWERED_BY = _raw("POWERED_BY", "@pabitra_senpai") or "@pabitra_senpai"
 UPDATES_CHANNEL = _raw("UPDATES_CHANNEL", "Nex_Botz") or "Nex_Botz"
-# /roadmap publishes here; defaults to the updates channel. Accepts a
-# username (@Nex_Botz or Nex_Botz) or a numeric channel ID.
-ROADMAP_CHANNEL = _raw("ROADMAP_CHANNEL", UPDATES_CHANNEL) or UPDATES_CHANNEL
 DEVELOPER_NAME = _raw("DEVELOPER_NAME", "@pabitra_senpai") or "@pabitra_senpai"
 DEVELOPER_URL = _raw("DEVELOPER_URL", "https://t.me/pabitra_senpai") or "https://t.me/pabitra_senpai"
 HOSTING_PROVIDER = _raw("HOSTING_PROVIDER", "Self-hosted") or "Self-hosted"

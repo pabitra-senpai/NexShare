@@ -14,7 +14,6 @@ dbclient = pymongo.MongoClient(DB_URL, serverSelectionTimeoutMS=10000)
 database = dbclient[DB_NAME]
 user_data = database["users"]
 files_data = database["files"]
-settings_data = database["settings"]
 
 
 async def _run(function, *args, **kwargs):
@@ -81,20 +80,6 @@ async def count_users() -> int:
 
 async def del_user(user_id: int) -> None:
     await _run(user_data.delete_one, {"_id": user_id})
-
-
-async def get_setting(key: str):
-    doc = await _run(settings_data.find_one, {"_id": key})
-    return doc["value"] if doc else None
-
-
-async def set_setting(key: str, value) -> None:
-    await _run(
-        settings_data.update_one,
-        {"_id": key},
-        {"$set": {"value": value}},
-        upsert=True,
-    )
 
 
 # ------------------------------------------------------------------

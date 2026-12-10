@@ -26,6 +26,5 @@ downloads/
 temp/
 tests/
 
-# Docs (ROADMAP.md is needed by /roadmap at runtime)
+# Docs (not needed at runtime)
 *.md
-!ROADMAP.md
