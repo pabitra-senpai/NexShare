@@ -1,0 +1,30 @@
+# Secrets and local configuration — must never enter the image
+.env
+.env.*
+*.session
+*.session-journal
+
+# Version control and CI
+.git
+.gitignore
+.github
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Local data and tests
+downloads/
+temp/
+tests/
+
+# Docs (not needed at runtime)
+*.md

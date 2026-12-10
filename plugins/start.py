@@ -5,9 +5,15 @@ from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, 
 from pyrogram.errors import FloodWait, UserIsBlocked, InputUserDeactivated
 
 from bot import Bot
-from config import ADMINS, FORCE_MSG, START_MSG, START_IMAGE, CUSTOM_CAPTION, DISABLE_CHANNEL_BUTTON, PROTECT_CONTENT, FILE_AUTO_DELETE
+from config import (
+    ADMINS, CUSTOM_CAPTION, DELIVERY_STICKER, DISABLE_CHANNEL_BUTTON,
+    FILE_AUTO_DELETE, FORCE_MSG, LOGGER, MAX_BATCH_SIZE, POWERED_BY,
+    PROTECT_CONTENT, START_IMAGE, START_MSG,
+)
+
+logger = LOGGER(__name__)
 from helper_func import subscribed, encode, decode, get_messages, esc
-from database.database import add_user, del_user, full_userbase, present_user
+from database.database import add_user, del_user, count_users, get_user_ids, present_user
 
 file_auto_delete = humanize.naturaldelta(FILE_AUTO_DELETE)
 
@@ -278,65 +284,86 @@ async def get_users(client: Bot, message: Message):
     msg = await message.reply_text(
         "⏳ <b>Preparing Database Statistics…</b>", quote=False)
 
-    users = await full_userbase()
-    total = len(users)
+    total = await count_users()
 
     await msg.edit(
         "📊 <b>Nex Share — Database Stats</b>\n\n"
         f"👥 <b>Total Users:</b> <code>{total}</code>\n"
         "🟢 <b>Bot Status:</b> <code>Active</code>\n"
-        "🧠 <b>Database:</b> <code>MongoDB Atlas</code>"
+        "🧠 <b>Database:</b> <code>MongoDB</code>"
     )
+
+BROADCAST_PAGE = 100
+
 
 @Bot.on_message(filters.private & filters.command('broadcast') & filters.user(ADMINS))
 async def send_text(client: Bot, message: Message):
-    if message.reply_to_message:
-        query = await full_userbase()
-        broadcast_msg = message.reply_to_message
-        total = 0
-        successful = 0
-        blocked = 0
-        deleted = 0
-        unsuccessful = 0
-
-        pls_wait = await message.reply("⏳ <b>Broadcasting Message…</b>\n\nSending to all users, please wait.", quote=False)
-        for chat_id in query:
-            try:
-                await broadcast_msg.copy(chat_id)
-                successful += 1
-            except FloodWait as e:
-                await asyncio.sleep(e.value)
-                await broadcast_msg.copy(chat_id)
-                successful += 1
-            except UserIsBlocked:
-                await del_user(chat_id)
-                blocked += 1
-            except InputUserDeactivated:
-                await del_user(chat_id)
-                deleted += 1
-            except:
-                unsuccessful += 1
-                pass
-            total += 1
-
-        status = (
-            "🎯 <b>Broadcast Completed</b>\n\n"
-            f"👥 <b>Total Target:</b> <code>{total}</code>\n"
-            f"✓ <b>Successful:</b> <code>{successful}</code>\n"
-            f"🚫 <b>Blocked:</b> <code>{blocked}</code>\n"
-            f"🚮 <b>Deleted Accounts:</b> <code>{deleted}</code>\n"
-            f"⚠️ <b>Failed/Other:</b> <code>{unsuccessful}</code>"
-        )
-
-        return await pls_wait.edit(status)
-
-    else:
+    if not message.reply_to_message:
         msg = await message.reply(
             "⚠ <b>Action Required</b>\n\n"
             "Reply to any message with <code>/broadcast</code> to send it to all users. 🔊",
-            quote=False)
+            quote=False,
+        )
         await asyncio.sleep(8)
         await msg.delete()
+        return
+
+    broadcast_msg = message.reply_to_message
+    status_msg = await message.reply(
+        "⏳ <b>Broadcasting Message…</b>\n\nSending to all users, please wait.", quote=False
+    )
+    total = successful = blocked = deleted = unsuccessful = 0
+    skip = 0
+
+    # Page through users instead of materialising the entire collection, and
+    # retry FloodWait up to three times per recipient.
+    while True:
+        user_ids = await get_user_ids(skip, BROADCAST_PAGE)
+        if not user_ids:
+            break
+        skip += len(user_ids)
+
+        for chat_id in user_ids:
+            total += 1
+            for attempt in range(3):
+                try:
+                    await broadcast_msg.copy(chat_id)
+                    successful += 1
+                    break
+                except FloodWait as exc:
+                    if attempt == 2:
+                        unsuccessful += 1
+                        break
+                    await asyncio.sleep(exc.value + 1)
+                except UserIsBlocked:
+                    await del_user(chat_id)
+                    blocked += 1
+                    break
+                except InputUserDeactivated:
+                    await del_user(chat_id)
+                    deleted += 1
+                    break
+                except Exception as exc:
+                    logger.warning("Broadcast to %s failed: %s", chat_id, exc)
+                    unsuccessful += 1
+                    break
+
+        if total % (BROADCAST_PAGE * 5) == 0:
+            await status_msg.edit_text(
+                f"⏳ <b>Broadcasting…</b>\n\n"
+                f"👥 <b>Processed:</b> <code>{total}</code>\n"
+                f"✓ <b>Sent:</b> <code>{successful}</code>"
+            )
+            await asyncio.sleep(0.5)
+
+    await status_msg.edit_text(
+        "🎯 <b>Broadcast Completed</b>\n\n"
+        f"👥 <b>Total Target:</b> <code>{total}</code>\n"
+        f"✓ <b>Successful:</b> <code>{successful}</code>\n"
+        f"🚫 <b>Blocked:</b> <code>{blocked}</code>\n"
+        f"🚮 <b>Deleted Accounts:</b> <code>{deleted}</code>\n"
+        f"⚠️ <b>Failed/Other:</b> <code>{unsuccessful}</code>"
+    )
 
 async def delete_files(messages, client, k):
     await asyncio.sleep(FILE_AUTO_DELETE)
