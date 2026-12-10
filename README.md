@@ -81,11 +81,12 @@ NexShare/
 ├── main.py                   # Entry point
 ├── config.py                 # Environment-driven configuration
 ├── helper_func.py            # Encode/decode, force-sub check, formatting helpers
+├── tasks.py                  # Central registry for cancellable tasks
 ├── database/
 │   └── database.py           # MongoDB collections: users, files
 ├── plugins/
 │   ├── __init__.py           # aiohttp application factory
-│   ├── route.py              # Health-check route
+│   ├── route.py              # Health-check routes (/ and /healthz)
 │   ├── start.py              # /start, link redemption, /users, /broadcast
 │   ├── link_generator.py     # /genlink, /batch, /rbatch, /cancel
 │   ├── channel_post.py       # Auto-index uploaded files into the DB channel
@@ -131,7 +132,9 @@ cp .env.example .env
 python3 main.py
 ```
 
-The bot starts a web server on `0.0.0.0:$PORT` (default `8080`). Open `http://localhost:8080/` to see `Bot is Running`.
+The bot starts a web server on `0.0.0.0:$PORT` (default `8080`). Open `http://localhost:8080/` for a simple health page, or `http://localhost:8080/healthz` for JSON health that also pings MongoDB.
+
+Configuration is validated at startup: missing or placeholder values for required variables produce a clear error instead of a cryptic traceback.
 
 ## Configuration
 
@@ -152,6 +155,7 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `FILE_AUTO_DELETE` | No | `300` | Seconds before a delivered file is deleted |
 | `PORT` | No | `8080` | Web server / health-check port |
 | `TG_BOT_WORKERS` | No | `4` | Pyrofork worker count |
+| `MAX_BATCH_SIZE` | No | `1000` | Maximum posts a batch link may contain |
 | `PROTECT_CONTENT` | No | `False` | `True` to block forwarding/saving of delivered files |
 | `DISABLE_CHANNEL_BUTTON` | No | `True` | `True` removes buttons from storage-channel posts; `False` adds a Share URL button |
 | `KEEP_ALIVE_URL` | No | empty | Public app URL to ping every 5 minutes (free hosts) |
@@ -159,6 +163,12 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 | `START_MESSAGE` | No | built-in | Welcome message shown by `/start` |
 | `FORCE_SUB_MESSAGE` | No | built-in | Message shown when a user has not joined |
 | `CUSTOM_CAPTION` | No | built-in | Caption template applied to shared documents |
+| `POWERED_BY` | No | `@pabitra_senpai` | Branding line used in built-in messages |
+| `UPDATES_CHANNEL` | No | `Nex_Botz` | Username shown on the Updates button |
+| `DEVELOPER_NAME` | No | `@pabitra_senpai` | Name shown on the About page |
+| `DEVELOPER_URL` | No | developer profile | Link on the About page |
+| `HOSTING_PROVIDER` | No | `Self-hosted` | Hosting label on the About page |
+| `DELIVERY_STICKER` | No | empty | Optional sticker file_id sent after delivery |
 
 > Channel IDs are numeric and usually start with `-100`. Set `FORCE_SUB_CHANNEL=0` to run without force-subscribe.
 
@@ -182,7 +192,7 @@ All settings are read from `.env` at startup. See [`.env.example`](.env.example)
 |---|---|---|
 | `/start` | Everyone | Welcome message, or redeem a share link |
 | `/users` | Everyone | Total registered users and bot status |
-| `/uptime` | Everyone | Uptime and latency |
+| `/uptime` | Everyone | Uptime and database ping |
 | `/id` | Everyone | Your Telegram user ID |
 | `/genlink` | Admins | Create a link for a single post (interactive) |
 | `/batch` | Admins | Create a link for an ascending range of posts |
@@ -212,9 +222,9 @@ docker run --env-file .env -p 8080:8080 nexshare
 2. Create a **Web Service**, connect your fork, and select the **Docker** environment (the included `Dockerfile` is used automatically).
 3. Add every variable from the [Configuration](#configuration) table.
 4. Set `KEEP_ALIVE_URL` to your app's public URL to reduce cold starts on free tiers.
-5. Deploy. The `GET /` route returns `Bot is Running` for uptime monitors.
+5. Deploy. `GET /` returns a health page and `GET /healthz` returns JSON with MongoDB status.
 
-The `Procfile` (`worker: python3 main.py`) also works on Railway, Heroku and similar platforms.
+The image runs as an unprivileged user and a `.dockerignore` keeps `.env`, sessions and `.git` out of the build context. The `Procfile` (`worker: python3 main.py`) also works on Railway, Heroku and similar platforms.
 
 ## Security and responsible use
 

@@ -1,7 +1,16 @@
-from pyrogram import filters, __version__
+import platform
+
+from pyrogram import __version__, filters
+from pyrogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup
+
 from bot import Bot
-from config import OWNER_ID, ADMINS, START_MSG, START_IMAGE
-from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
+from config import (
+    ADMINS, DEVELOPER_NAME, DEVELOPER_URL, HOSTING_PROVIDER,
+    LOGGER, OWNER_ID, START_MSG, UPDATES_CHANNEL,
+)
+from helper_func import esc
+
+logger = LOGGER(__name__)
 
 HELP_TEXT = (
     "🆘 <b>How To Use</b>\n\n"
@@ -11,40 +20,53 @@ HELP_TEXT = (
     "<blockquote>Tap 📜 Commands below to see everything the bot can do.</blockquote>"
 )
 
-# (command, description) — shown to everyone
 USER_COMMANDS = [
     ("start", "Start the bot / open a shared link"),
     ("users", "View bot statistics"),
-    ("uptime", "Check bot uptime & latency"),
+    ("uptime", "Check uptime and database ping"),
     ("id", "Get your Telegram user/chat ID"),
 ]
 
-# Shown only when the caller is in ADMINS
 ADMIN_COMMANDS = [
-    ("genlink", "Create a share link for a single post"),
-    ("batch", "Create a share link for a range of posts"),
-    ("rbatch", "Create a share link with restrictions (reversed range)"),
+    ("genlink", "Create a link for a single post"),
+    ("batch", "Create a link for a range of posts"),
+    ("rbatch", "Create a protected link for a reversed range"),
     ("files", "Browse links you've generated"),
-    ("broadcast", "Broadcast a message to every bot user"),
-    ("cancel", "Cancel any ongoing batch task"),
-    ("restart", "Hot-restart the bot (owner only)"),
-    ("setcmd", "Push the command menu to Telegram (owner only)"),
+    ("broadcast", "Broadcast a message to every user"),
+    ("cancel", "Cancel an ongoing task"),
 ]
 
 
-def _start_reply_markup():
+def _start_reply_markup() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         [
             [
-                InlineKeyboardButton("💖 Updates", url="https://t.me/Nex_Botz"),
-                InlineKeyboardButton("😎 About", callback_data="about")
+                InlineKeyboardButton("💖 Updates", url=f"https://t.me/{UPDATES_CHANNEL}"),
+                InlineKeyboardButton("😎 About", callback_data="about"),
             ],
             [
                 InlineKeyboardButton("🆘 Help", callback_data="help"),
-                InlineKeyboardButton("📜 Commands", callback_data="commands")
-            ]
+                InlineKeyboardButton("📜 Commands", callback_data="commands"),
+            ],
         ]
     )
+
+
+async def _edit(query: CallbackQuery, text: str, markup: InlineKeyboardMarkup) -> None:
+    """The start message is normally a photo, but fall back to plain text."""
+    if query.message.photo:
+        await query.message.edit_caption(caption=text, reply_markup=markup)
+    else:
+        await query.message.edit_text(
+            text=text, reply_markup=markup, disable_web_page_preview=True
+        )
+
+
+def _nav_markup() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup([[
+        InlineKeyboardButton("🔒 Close", callback_data="close"),
+        InlineKeyboardButton("⬅️ Back", callback_data="back"),
+    ]])
 
 
 @Bot.on_callback_query(filters.regex("^(about|back|close|help|commands)$"))
@@ -53,79 +75,58 @@ async def cb_handler(client: Bot, query: CallbackQuery):
     user = query.from_user or query.message.from_user
 
     if data == "about":
-        bot_username = client.username or "NeonFilesBot"
-
-        await query.message.edit_caption(
-            caption=(
-                f"🤖 <b>Bot Specifications</b>\n\n"
-                f"🏷 <b>Bot Name:</b> <a href='https://t.me/{bot_username}'><b>{bot_username}</b></a>\n"
-                f"📚 <b>Library:</b> <code>Pyrogram {__version__}</code>\n"
-                f"🐍 <b>Language:</b> <code>Python 3</code>\n"
-                f"🚀 <b>Server:</b> <a href='https://render.com'><b>Render</b></a>\n"
-                f"📢 <b>Channel:</b> <a href='https://t.me/AnidubflixHouse'><b>Anidubflix House</b></a>\n"
-                f"🧑‍💻 <b>Developer:</b> <a href='tg://user?id={OWNER_ID}'><b>Sabitoᶜʰᵃⁿ</b></a>"
-            ),
-            reply_markup=InlineKeyboardMarkup(
-                [
-                    [
-                        InlineKeyboardButton("🔒 Close", callback_data="close"),
-                        InlineKeyboardButton("⬅️ Back", callback_data="back")
-                    ]
-                ]
-            ),
+        bot_username = client.username or "NexShareBot"
+        text = (
+            "🤖 <b>Bot Specifications</b>\n\n"
+            f"🏷 <b>Bot:</b> <a href='https://t.me/{bot_username}'>@{bot_username}</a>\n"
+            f"📚 <b>Library:</b> <code>Pyrofork {__version__}</code>\n"
+            f"🐍 <b>Language:</b> <code>Python {platform.python_version()}</code>\n"
+            f"🚀 <b>Hosting:</b> <code>{esc(HOSTING_PROVIDER)}</code>\n"
+            f"📢 <b>Updates:</b> <a href='https://t.me/{UPDATES_CHANNEL}'>@{UPDATES_CHANNEL}</a>\n"
+            f"🧑‍💻 <b>Developer:</b> <a href='{DEVELOPER_URL}'>{esc(DEVELOPER_NAME)}</a>"
         )
+        await _edit(query, text, _nav_markup())
 
     elif data == "help":
-        await query.message.edit_caption(
-            caption=HELP_TEXT,
-            reply_markup=InlineKeyboardMarkup(
-                [
-                    [
-                        InlineKeyboardButton("🔒 Close", callback_data="close"),
-                        InlineKeyboardButton("⬅️ Back", callback_data="back")
-                    ]
-                ]
-            ),
-        )
+        await _edit(query, HELP_TEXT, _nav_markup())
 
     elif data == "commands":
         lines = ["❖ <b>Available Commands</b>", "", "👤 <b>Everyone</b>"]
         for cmd, desc in USER_COMMANDS:
             lines.append(f"<code>/{cmd}</code> — {desc}")
-
-        if user.id in ADMINS:
-            lines.append("")
-            lines.append("🛠 <b>Admin</b>")
+        if user and user.id in ADMINS:
+            lines += ["", "🛠 <b>Admin</b>"]
             for cmd, desc in ADMIN_COMMANDS:
                 lines.append(f"<code>/{cmd}</code> — {desc}")
-
-        await query.message.edit_caption(
-            caption="\n".join(lines),
-            reply_markup=InlineKeyboardMarkup(
-                [
-                    [
-                        InlineKeyboardButton("🔒 Close", callback_data="close"),
-                        InlineKeyboardButton("⬅️ Back", callback_data="back")
-                    ]
-                ]
-            ),
-        )
+        if user and user.id == OWNER_ID:
+            lines += ["", "👑 <b>Owner</b>"]
+            for cmd, desc in [
+                ("restart", "Hot-restart the bot"),
+                ("setcmd", "Publish Telegram's command menu"),
+            ]:
+                lines.append(f"<code>/{cmd}</code> — {desc}")
+        await _edit(query, "\n".join(lines), _nav_markup())
 
     elif data == "back":
-        await query.message.edit_caption(
-            caption=START_MSG.format(
-                first=user.first_name,
-                last=user.last_name,
-                username=None if not user.username else '@' + user.username,
-                mention=user.mention,
-                id=user.id
+        await _edit(
+            query,
+            START_MSG.format(
+                first=user.first_name if user else "",
+                last=user.last_name if user else None,
+                username=None if not user or not user.username else "@" + user.username,
+                mention=user.mention if user else "",
+                id=user.id if user else 0,
             ),
-            reply_markup=_start_reply_markup()
+            _start_reply_markup(),
         )
 
     elif data == "close":
-        await query.message.delete()
         try:
-            await query.message.reply_to_message.delete()
-        except:
+            await query.message.delete()
+        except Exception as exc:
+            logger.debug("Could not delete message: %s", exc)
+        try:
+            if query.message.reply_to_message:
+                await query.message.reply_to_message.delete()
+        except Exception:
             pass

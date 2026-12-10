@@ -55,7 +55,7 @@ class Bot(Client):
     async def start(self):
         await super().start()
         usr_bot_me = await self.get_me()
-        self.uptime = datetime.now()
+        self.uptime = datetime.now(timezone.utc)
         self.username = usr_bot_me.username
         bot_mention = f"@{usr_bot_me.username}"
 

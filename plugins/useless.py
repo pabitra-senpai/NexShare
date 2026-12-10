@@ -1,43 +1,49 @@
-import time, asyncio
-from datetime import datetime
+import asyncio
+import time
+from datetime import datetime, timezone
+
 from pyrogram import filters
 from pyrogram.types import Message
-from bot import Bot
-from config import BOT_UPTIME_TEXT, USER_REPLY_TEXT, ADMINS
-from helper_func import get_readable_time, esc
 
-# ===========================
-# 🔹 UPTIME COMMAND
-# ===========================
+from bot import Bot
+from config import ADMINS, BOT_UPTIME_TEXT, LOGGER, POWERED_BY, USER_REPLY_TEXT
+from database.database import present_user
+from helper_func import esc, get_readable_time
+
+logger = LOGGER(__name__)
+
+
 @Bot.on_message(filters.command("uptime"))
 async def show_uptime(bot: Bot, message: Message):
-    start_time = time.time()
-    temp_msg = await message.reply_text("⏳ <b>Checking System Health…</b>", quote=True)
+    status = await message.reply_text("⏳ <b>Checking System Health…</b>", quote=True)
 
-    await asyncio.sleep(1)
+    started = time.perf_counter()
+    try:
+        await present_user(message.from_user.id)
+    except Exception as exc:
+        logger.warning("DB ping failed: %s", exc)
+    db_ms = (time.perf_counter() - started) * 1000
 
-    end_time = time.time()
-    ping_ms = (end_time - start_time) * 1000
-    now = datetime.now()
-    delta = now - bot.uptime
-    uptime_str = get_readable_time(delta.seconds)
-
-    text = (
+    # uptime is timezone-aware; total_seconds keeps days that .seconds drops.
+    elapsed = int((datetime.now(timezone.utc) - bot.uptime).total_seconds())
+    await status.edit(
         "📊 <b>System Status</b>\n\n"
-        f"⏱️ <b>Latency:</b> <code>{ping_ms:.2f} ms</code>\n"
-        f"⏳ <b>Uptime:</b> <code>{uptime_str}</code>\n\n"
-        "<blockquote>🍕 Powered by @AnidubflixHouse</blockquote>"
+        + BOT_UPTIME_TEXT.format(uptime=get_readable_time(elapsed)) + "\n\n"
+        + f"🗄️ <b>Database Ping:</b> <code>{db_ms:.2f} ms</code>\n\n"
+        + f"<blockquote>🍕 Powered by {POWERED_BY}</blockquote>"
     )
-    await temp_msg.edit(text)
 
-# ===========================
-# 🔹 AUTO REPLY FOR USERS
-# ===========================
-@Bot.on_message(filters.private & filters.incoming & ~filters.user(ADMINS) & ~filters.command(["uptime", "start", "id"]))
+
+@Bot.on_message(
+    filters.private
+    & filters.incoming
+    & ~filters.user(ADMINS)
+    & ~filters.regex(r"^/")
+)
 async def auto_reply(_, message: Message):
-    if USER_REPLY_TEXT:
-        reply_text = (
-            f"👤 Hi {esc(message.from_user.first_name)},\n\n"
-            f"{USER_REPLY_TEXT}"
-        )
-        await message.reply_text(reply_text)
+    if not USER_REPLY_TEXT:
+        return
+    reply_text = (
+        f"👤 Hi {esc(message.from_user.first_name)},\n\n{USER_REPLY_TEXT}"
+    )
+    await message.reply_text(reply_text)

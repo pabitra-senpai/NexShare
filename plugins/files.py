@@ -59,14 +59,14 @@ def build_file_card(record: dict, file_db_id, heading: str = "File Details"):
     text = (
         f"✓ <b>{kind_label(record.get('kind'))}{heading}</b>\n\n"
         f"📄 <b>File:</b> <code>{esc(record.get('file_name') or 'File')}</code>{size_line}\n"
-        f"🔗 <b>Share Link:</b>\n<code>{record['link']}</code>\n\n"
+        f"🔗 <b>Share Link:</b>\n<code>{record.get('link', '')}</code>\n\n"
         f"<blockquote>{note}</blockquote>"
     )
     keyboard = InlineKeyboardMarkup(
         [
             [
                 InlineKeyboardButton("📂 Get File", callback_data=f"flget_{file_db_id}"),
-                InlineKeyboardButton("🖇️ Share", url=f"https://telegram.me/share/url?url={record['link']}"),
+                InlineKeyboardButton("🖇️ Share", url=f"https://telegram.me/share/url?url={record.get('link', '')}"),
             ],
             [
                 InlineKeyboardButton("🗑 Revoke", callback_data=f"flrevoke_{file_db_id}"),
