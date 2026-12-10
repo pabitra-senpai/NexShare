@@ -222,5 +222,3 @@ Licensed under the [MIT License](LICENSE).
 ## 🙌 Credits
 
 - **Developer:** [@pabitra_senpai](https://t.me/pabitra_senpai)
-
-<p align="center"><i>⚡ Powered by @AnidubflixHouse</i></p>
